@@ -36,7 +36,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    apiBaseUrl: process.env.NUXT_API_BASE_URL || 'http://localhost:8080',
+    apiBaseUrl: 'http://localhost:8080',
   },
 
   vite: {

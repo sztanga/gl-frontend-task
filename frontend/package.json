@@ -7,7 +7,8 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "postinstall": "nuxt prepare",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
     "nuxt": "^4.4.0",
@@ -16,7 +17,9 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.2.0",
     "tailwindcss": "^4.2.0",
-    "vitest": "^3.0.0"
+    "typescript": "6.0.3",
+    "vitest": "^3.0.0",
+    "vue-tsc": "3.3.8"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
