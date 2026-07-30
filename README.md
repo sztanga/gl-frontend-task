@@ -82,3 +82,23 @@ The sample data is stored in `api/resources/data/assessment.json`. It includes q
   "casinos": []
 }
 ```
+
+## Finished Test Task
+
+I have completed the test task.
+
+Overview:
+
+1. Home Page: Added a link to a search page featuring a stepper form designed to collect user answers.
+2. Filtering & Display: User inputs are processed to filter the results, rendering the appropriate casino card.
+3. Twig Template: Integrated the casino card component and iterated through the casino data array to dynamically render bonuses.
+
+For visual details, please see the screenshots below:
+
+![Stepper 1 step](./screenshots/1.png "Stepper frist step")
+![Stepper 2 step](./screenshots/2.png "Stepper second step")
+![Casino card](./screenshots/3.png "Casino card")
+![Casino card mobile](./screenshots/4.png "Casino card mobile")
+![Twig Casino cards lg](./screenshots/5.png "Twig Casino cards lg")
+![Twig Casino cards md](./screenshots/6.png "Twig Casino cards md")
+![Twig Casino cards sm](./screenshots/7.png "Twig Casino cards sm")
