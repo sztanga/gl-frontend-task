@@ -96,6 +96,63 @@ body {
   opacity: 0.7;
 }
 
+.page.search {
+  &::after {
+    display: none;
+  }
+
+  & .page-content {
+    margin: 0 auto;
+
+    & .search-panel {
+      width: 100%;
+      background-color: rgba(0, 0, 0, .2);
+      backdrop-filter: blur(20px); 
+
+      & .stepper {
+        background-color: transparent;
+
+        & .p-step.p-step-active {
+          & .p-step-number, & .p-step-title {
+            color: var(--brass);
+          }
+        }
+
+        & .p-step.p-disabled[data-p="disabled readonly completed"] {
+          & .p-stepper-separator {
+            background-color: var(--brass);
+          }
+        }
+
+        & .stepper-panel {
+          background-color: transparent;
+
+          & label {
+             background-color: rgba(0, 0, 0, .4);
+          }
+
+          & .p-radiobutton-checked .p-radiobutton-box {
+            border-color: var(--ivory);
+            background: var(--brass);
+          }
+
+          & button.p-button {
+            border: none;
+            font-weight: 500;
+            color: black;
+            background-color: var(--ivory);
+
+            &:hover {
+              border: none !important;
+              background-color: var(--brass) !important;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 .page-content {
   position: relative;
   z-index: 1;
@@ -133,6 +190,17 @@ body {
   color: var(--ivory);
   font: inherit;
   font-weight: 700;
+}
+
+.search-btn {
+  border: none;
+  font-weight: 500;
+  background-color: var(--ivory);
+
+  &:hover {
+    border: none !important;
+    background-color: var(--brass) !important;
+  }
 }
 
 @keyframes reveal {
@@ -178,5 +246,150 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+#p-license-host {
+  display: none !important;
+}
+
+/* Custome Casino card */
+.casino-card {
+  place-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 300px;
+  padding: .5rem;
+  border: 2px solid #e2e6e9;
+  border-radius: 1rem;
+  background-color: white;
+
+  & .title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 80px;
+    border-radius: .25rem;
+    border: 2px solid #f2f4f5;
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: black;
+    background-color: #f2f4f5;
+
+    & .score {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: .25rem;
+      padding-block: .35rem;
+      padding-inline: .75rem;
+      border-radius: .25rem;
+      font-size: .7rem;
+      color: white;
+      background-color: rgba(0, 0, 0, .3);
+
+      & span {
+        font-size: .9rem;
+      }
+    }
+  }
+
+  & .info {
+    & div {
+      width: 100%;
+      max-width: 100px;
+      border-radius: .25rem;
+      padding-block: .2rem;
+      padding-inline: .25rem;
+      text-align: center;
+      color: black;
+      background-color: #f2f4f5;
+
+      & h3 {
+        font-size: .7rem;
+        font-weight: 600;
+      }
+
+      & span {
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  & .review {
+    width: 100%;
+    padding-block: 1rem;
+    padding-inline: .25rem;
+    border-radius: .5rem;
+    text-align: center;
+    color: black;
+    background-color: #f2f4f5;
+
+    & h3 {
+      margin: 0;
+      font-size: .7rem;
+      font-weight: 500;
+      color: gray
+    }
+
+    & ul {
+      display: flex;
+      flex-direction: column;
+
+      & li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+    }
+  }
+
+  & .copy {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-block: .65rem;
+    padding-inline: .25rem;
+    border-radius: .25rem;
+    border: 2px dashed #c29034;
+    text-align: center;
+    color: black;
+    background-color: #fffbe6;
+
+    & span {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #dfc388;
+    }
+
+    & svg {
+      position: absolute;
+      right: .75rem;
+    }
+  }
+
+  & .cta {
+    padding-block: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: white;
+  }
+}
+
+@media (max-width: 375px) {
+  .casino-card {
+    width: 100%;
   }
 }
