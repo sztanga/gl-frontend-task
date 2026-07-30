@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { isAssessmentPayload } from '../server/utils/assessmentPayload.js'
+import { isAssessmentPayload } from '../server/utils/assessmentPayload'
+import type { AssessmentPayload } from '../shared/types'
 
-const validPayload = {
+const validPayload: AssessmentPayload = {
   questions: [
     {
       id: 'experience',
@@ -18,8 +19,13 @@ const validPayload = {
     {
       id: 'north-star',
       name: 'North Star Casino',
+      description: 'A simple choice for new players with a broad selection of slots.',
+      features: ['Mobile app'],
       bonus: {
         title: 'Welcome bonus',
+        terms: 'New customers only.',
+        ctaLabel: 'Claim bonus',
+        ctaUrl: 'https://example.com/north-star',
       },
       matchingAnswers: ['new-player'],
     },
@@ -33,14 +39,14 @@ describe('isAssessmentPayload', () => {
 
   it('rejects a question without answer options', () => {
     const payload = structuredClone(validPayload)
-    payload.questions[0].options = []
+    payload.questions[0]!.options = []
 
     expect(isAssessmentPayload(payload)).toBe(false)
   })
 
   it('rejects a casino without matching answers', () => {
     const payload = structuredClone(validPayload)
-    delete payload.casinos[0].matchingAnswers
+    Reflect.deleteProperty(payload.casinos[0]!, 'matchingAnswers')
 
     expect(isAssessmentPayload(payload)).toBe(false)
   })

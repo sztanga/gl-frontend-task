@@ -1,8 +1,9 @@
-import { isAssessmentPayload } from '../utils/assessmentPayload.js'
+import { isAssessmentPayload } from '../utils/assessmentPayload'
+import type { AssessmentPayload } from '../../shared/types'
 
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (): Promise<AssessmentPayload> => {
   const config = useRuntimeConfig()
-  const payload = await $fetch('/api/assessment', {
+  const payload: unknown = await $fetch('/api/assessment', {
     baseURL: config.apiBaseUrl,
   })
 
