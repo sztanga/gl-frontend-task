@@ -12,6 +12,25 @@
             <p>
                 Read <code>ASSESSMENT.md</code> and replace this page with your solution.
             </p>
+
+            <h2 class="page-subtitle">Casinos Bonuses</h2>
+
+            <div class="wrapper">
+                {% for casino in casinos %}
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">{{ casino.name }}</h3>
+                            <h4 class="card-subtitle">{{ casino.bonus.title }}</h4>
+                            <p class="card-content">{{ casino.bonus.terms }}</p>
+                            <div class="card-actions">
+                                <a href="{{ casino.bonus.ctaUrl }}" target="_blank" class="cta">{{ casino.bonus.ctaLabel }}</a>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <h3>No casinos found.</h3>
+                {% endfor %}
+            </div>
         </section>
     </main>
 {% endblock %}

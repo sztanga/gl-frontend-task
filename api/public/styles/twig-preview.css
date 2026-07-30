@@ -174,3 +174,68 @@ body {
         animation-iteration-count: 1 !important;
     }
 }
+
+.page-subtitle {
+    margin-top: 1rem;
+    margin-bottom: .25rem;
+    font-size: clamp(2rem, 4vw, 4.25rem);
+    color: var(--brass)
+}
+
+.wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-block: 1rem;
+    padding-block: .25rem;
+
+    @media (max-width: 425px) {
+        grid-template-columns: 1fr;
+    }
+
+    & .card {
+        padding: 1rem;
+        border: 1px solid var(--muted);
+        border-radius: .5rem;
+        background-color: rgba(0, 0, 0, .3);
+        backdrop-filter: blur(20px); 
+
+        & .card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+
+            & .card-title {
+                font-size: 2rem;
+            }
+
+            & .card-title, & .card-subtitle, & .card-content {
+                margin: 0;
+            }
+
+            & .card-content {
+                font-size: 1rem;
+                line-height: 1.2;
+            }
+
+            & .card-actions {
+                & .cta {
+                    display: inline-block;
+                    border-radius: .25rem;
+                    padding-inline: 1rem;
+                    padding-block: .5rem;
+                    font-size: 1rem;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                    text-decoration: none;
+                    color: var(--ink);
+                    background-color: var(--brass);
+
+                    &:hover {
+                        opacity: .8;
+                    }
+                }
+            }
+        }
+    }
+}
