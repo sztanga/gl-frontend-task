@@ -7,4 +7,10 @@ export type {
   CasinoBonus,
 } from './models/assessment'
 
+export type {
+  CasinoRecommendation,
+  FinderStage,
+  SelectedAnswers,
+} from './models/finder'
+
 export type { HealthPayload } from './models/health'
