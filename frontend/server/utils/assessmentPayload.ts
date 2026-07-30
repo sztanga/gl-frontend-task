@@ -9,17 +9,17 @@ interface UnknownRecord {
   [key: string]: unknown
 }
 
-function isObject(value: unknown): value is UnknownRecord {
+const isObject = (value: unknown): value is UnknownRecord => {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function isOption(value: unknown): value is AssessmentOption {
+const isOption = (value: unknown): value is AssessmentOption => {
   return isObject(value)
     && typeof value.id === 'string'
     && typeof value.label === 'string'
 }
 
-function isQuestion(value: unknown): value is AssessmentQuestion {
+const isQuestion = (value: unknown): value is AssessmentQuestion => {
   return isObject(value)
     && typeof value.id === 'string'
     && typeof value.title === 'string'
@@ -28,7 +28,7 @@ function isQuestion(value: unknown): value is AssessmentQuestion {
     && value.options.every(isOption)
 }
 
-function isCasino(value: unknown): value is Casino {
+const isCasino = (value: unknown): value is Casino => {
   return isObject(value)
     && typeof value.id === 'string'
     && typeof value.name === 'string'
@@ -37,7 +37,9 @@ function isCasino(value: unknown): value is Casino {
     && value.matchingAnswers.every((answer: unknown) => typeof answer === 'string')
 }
 
-export function isAssessmentPayload(value: unknown): value is AssessmentPayload {
+export const isAssessmentPayload = (
+  value: unknown,
+): value is AssessmentPayload => {
   return isObject(value)
     && Array.isArray(value.questions)
     && value.questions.length > 0
