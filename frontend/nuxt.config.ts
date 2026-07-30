@@ -1,5 +1,3 @@
-import tailwindcss from '@tailwindcss/vite'
-
 export default defineNuxtConfig({
   compatibilityDate: '2025-11-01',
   devtools: { enabled: false },
@@ -37,9 +35,5 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     apiBaseUrl: 'http://localhost:8080',
-  },
-
-  vite: {
-    plugins: [tailwindcss()],
   },
 })
