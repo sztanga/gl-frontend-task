@@ -1,0 +1,22 @@
+:root {
+  font-family: "Lato", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  background: var(--ink);
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--brass);
+}

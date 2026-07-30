@@ -1,6 +1,6 @@
 <template>
-  <main class="page" aria-labelledby="page-title">
-    <section class="page-content">
+  <main class="page-wrapper" aria-labelledby="page-title">
+    <section class="page-wrapper__content">
       <h1 id="page-title">
         Build the
         <span>casino finder.</span>
