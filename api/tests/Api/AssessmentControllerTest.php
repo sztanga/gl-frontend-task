@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
+use App\Catalog\AssessmentCatalog;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class AssessmentControllerTest extends WebTestCase
@@ -46,6 +47,27 @@ final class AssessmentControllerTest extends WebTestCase
         $client->request('GET', '/twig-preview');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Build the Twig bonus cards.');
+        self::assertSelectorTextContains('h1', 'Explore casino bonuses.');
+    }
+
+    public function testTwigPreviewRendersEveryCasinoBonus(): void
+    {
+        $client = self::createClient();
+        $client->request('GET', '/twig-preview');
+
+        /** @var AssessmentCatalog $catalog */
+        $catalog = self::getContainer()->get(AssessmentCatalog::class);
+        $bonusCount = count($catalog->getData()['casinos']);
+
+        self::assertSelectorCount($bonusCount, '.bonus-card');
+        self::assertSelectorCount($bonusCount, '.bonus-card .button');
+        self::assertSelectorTextContains(
+            '#casino-north-star',
+            'North Star Casino',
+        );
+        self::assertSelectorTextContains(
+            '.bonus-card__title',
+            '100% match up to $500',
+        );
     }
 }
