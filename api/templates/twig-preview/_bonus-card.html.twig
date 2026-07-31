@@ -1,0 +1,38 @@
+<article class="bonus-card" aria-labelledby="casino-{{ casino.id }}">
+    <header class="bonus-card__brand">
+        <h2 id="casino-{{ casino.id }}">
+            {{ casino.name }}
+        </h2>
+    </header>
+
+    <ul class="bonus-card__features" aria-label="{{ casino.name }} features">
+        {% for feature in casino.features %}
+            <li>
+                <p>{{ feature }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div class="bonus-card__offer">
+        <p class="bonus-card__small-text">Bonus</p>
+        <p class="bonus-card__title">
+            {{ casino.bonus.title }}
+        </p>
+        <p class="bonus-card__description">
+            {{ casino.description }}
+        </p>
+    </div>
+
+    <p class="bonus-card__terms">
+        {{ casino.bonus.terms }}
+    </p>
+
+    <a
+        class="button"
+        href="{{ casino.bonus.ctaUrl }}"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        {{ casino.bonus.ctaLabel }}
+    </a>
+</article>

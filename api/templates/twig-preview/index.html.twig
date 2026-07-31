@@ -1,17 +1,57 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Twig Preview{% endblock %}
+{% block title %}Casino Bonuses | Twig Preview{% endblock %}
 
 {% block body %}
-    <main class="page" aria-labelledby="page-title">
-        <section class="page-content">
-            <h1 id="page-title">
-                Build the
-                <span>Twig bonus cards.</span>
-            </h1>
-            <p>
-                Read <code>ASSESSMENT.md</code> and replace this page with your solution.
-            </p>
-        </section>
+    <main class="page-wrapper" aria-labelledby="page-title">
+        <div class="page-wrapper__content">
+            <header class="page-header">
+                <p class="page-header__small-text">
+                    Casino bonuses
+                </p>
+
+                <h1 id="page-title">
+                    Explore casino
+                    <span>bonuses.</span>
+                </h1>
+            </header>
+
+            {% if casinos is not empty %}
+                <section class="bonus-section" aria-labelledby="bonus-list-title">
+                    <header class="bonus-section__header">
+                        <p class="bonus-section__small-text">
+                            Available offers
+                        </p>
+
+                        <div class="bonus-section__heading">
+                            <h2 id="bonus-list-title">
+                                Casino bonuses
+                            </h2>
+                            <p>
+                                Compare every offer available in the casino catalog.
+                            </p>
+                        </div>
+                    </header>
+
+                    <ul class="bonus-list">
+                        {% for casino in casinos %}
+                            <li>
+                                {% include 'twig-preview/_bonus-card.html.twig' with {
+                                    casino: casino
+                                } only %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% else %}
+                <section class="empty-state">
+                    <p class="empty-state__small-text">
+                        No results
+                    </p>
+                    <h2>There are no casino bonuses to display yet.</h2>
+                    <p>Please try again later.</p>
+                </section>
+            {% endif %}
+        </div>
     </main>
 {% endblock %}
