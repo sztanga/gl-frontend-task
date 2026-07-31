@@ -2,3 +2,9 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./page-wrapper.css";
+@import "./components/button.css";
+@import "./components/info-block.css";
+@import "./components/answer-option.css";
+@import "./components/progress-step.css";
+@import "./components/finder.css";
+@import "./components/recommendations.css";
