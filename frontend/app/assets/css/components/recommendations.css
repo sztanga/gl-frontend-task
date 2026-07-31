@@ -1,0 +1,342 @@
+.recommendation-list {
+  display: grid;
+  gap: 2rem;
+}
+
+.recommendation-list__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.recommendation-list__intro {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.recommendation-list__heading {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.recommendation-list__small-text {
+  color: var(--brass);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.recommendation-list__header h2 {
+  font-size: 2.5rem;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.recommendation-list__heading > p {
+  color: var(--muted);
+}
+
+.recommendation-list__items {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  list-style: none;
+}
+
+.recommendation-list__items > li {
+  min-width: 0;
+}
+
+.recommendation-card-wrapper {
+  display: grid;
+  height: 100%;
+  gap: 0.35rem;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.recommendation-card {
+  position: relative;
+  display: grid;
+  height: 100%;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 2px solid rgb(11 9 9 / 12%);
+  border-radius: 1.25rem;
+  color: var(--ink);
+  background: var(--ivory);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 22%);
+}
+
+.recommendation-card--recommended {
+  border-color: var(--brass);
+  box-shadow:
+    0 0 0 0.3rem rgb(224 189 115 / 22%),
+    0 1rem 3rem rgb(0 0 0 / 24%);
+}
+
+.recommendation-card__rank {
+  justify-self: start;
+  color: var(--brass);
+  font-size: 0.875rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.recommendation-card__recommended-label {
+  position: absolute;
+  top: -0.8rem;
+  right: 1rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 2rem;
+  color: var(--ink);
+  background: var(--brass);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recommendation-card__brand {
+  display: grid;
+  min-height: 7rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: rgb(11 9 9 / 6%);
+  place-items: center;
+  text-align: center;
+}
+
+.recommendation-card__brand h3 {
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.recommendation-card__features {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  list-style: none;
+}
+
+.recommendation-card__features li {
+  display: grid;
+  min-height: 5rem;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: 0.65rem;
+  background: rgb(11 9 9 / 6%);
+  text-align: center;
+}
+
+.recommendation-card .info-block__small-text,
+.recommendation-card .info-block__subtitle {
+  color: rgb(11 9 9 / 62%);
+}
+
+.recommendation-card .info-block__title {
+  color: var(--ink);
+}
+
+.recommendation-card__features .info-block__title {
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.recommendation-card__offer {
+  display: grid;
+  min-height: 10rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  background: rgb(11 9 9 / 6%);
+  text-align: center;
+}
+
+.recommendation-card__offer .info-block {
+  gap: 0.6rem;
+}
+
+.recommendation-card__offer .info-block__title {
+  font-size: 1.5rem;
+}
+
+.recommendation-card__terms {
+  color: rgb(11 9 9 / 62%);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.recommendation-card__action {
+  width: 100%;
+  align-self: end;
+}
+
+@media (hover: hover) {
+  .recommendation-card
+    .recommendation-card__action.button--primary:not(
+      :disabled,
+      [aria-disabled="true"]
+    ):hover {
+    border-color: var(--ink);
+    color: var(--ivory);
+    background: var(--ink);
+  }
+}
+
+@media (min-width: 1024px) {
+  .finder-page--recommendations {
+    height: calc(100svh - 6rem);
+    min-height: 0;
+    gap: 2.5rem;
+  }
+
+  .finder-page--recommendations .finder-page__header {
+    gap: 1.75rem;
+  }
+
+  .finder-page--recommendations .recommendation-list__intro {
+    gap: 1.25rem;
+  }
+
+  .finder-page--recommendations .finder-page__header h1 {
+    font-size: 3.25rem;
+  }
+
+  .finder-page--recommendations .recommendation-list {
+    min-height: 0;
+    gap: 2rem;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .finder-page--recommendations .recommendation-list__header {
+    align-items: center;
+  }
+
+  .finder-page--recommendations .recommendation-list__header h2 {
+    font-size: 2rem;
+  }
+
+  .finder-page--recommendations .recommendation-list__heading > p {
+    font-size: 0.875rem;
+  }
+
+  .finder-page--recommendations .recommendation-list__items {
+    min-height: 0;
+    align-items: start;
+    gap: 0.75rem;
+  }
+
+  .finder-page--recommendations .recommendation-list__items > li {
+    display: flex;
+    min-height: 0;
+  }
+
+  .finder-page--recommendations .recommendation-card-wrapper {
+    min-height: 0;
+    height: auto;
+    max-height: 32rem;
+    align-self: start;
+    flex: 1;
+    gap: 0.25rem;
+  }
+
+  .finder-page--recommendations .recommendation-card {
+    height: auto;
+    min-height: 0;
+    flex: 1;
+    gap: 0.6rem;
+    padding: 0.75rem;
+    border-radius: 1rem;
+  }
+
+  .finder-page--recommendations .recommendation-card__recommended-label {
+    right: 0.75rem;
+  }
+
+  .finder-page--recommendations .recommendation-card__brand {
+    min-height: 4.5rem;
+    padding: 0.75rem;
+  }
+
+  .finder-page--recommendations .recommendation-card__brand h3 {
+    font-size: 1.25rem;
+  }
+
+  .finder-page--recommendations .recommendation-card__features {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .finder-page--recommendations .recommendation-card__features li {
+    min-width: 0;
+    min-height: 4rem;
+    flex: 1;
+    padding: 0.4rem;
+  }
+
+  .finder-page--recommendations
+    .recommendation-card__features
+    .info-block__title {
+    font-size: 0.7rem;
+  }
+
+  .finder-page--recommendations .recommendation-card__offer {
+    min-height: 7.5rem;
+    padding: 0.75rem;
+  }
+
+  .finder-page--recommendations .recommendation-card__offer .info-block {
+    gap: 0.35rem;
+  }
+
+  .finder-page--recommendations
+    .recommendation-card__offer
+    .info-block__title {
+    font-size: 1.05rem;
+  }
+
+  .finder-page--recommendations
+    .recommendation-card__offer
+    .info-block__subtitle {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .finder-page--recommendations .recommendation-card__terms {
+    font-size: 0.65rem;
+    line-height: 1.3;
+  }
+
+  .finder-page--recommendations .recommendation-card__action {
+    min-height: 2.6rem;
+    padding: 0.55rem 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .recommendation-list__items {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendation-list__header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .recommendation-list__header h2 {
+    font-size: 2rem;
+  }
+
+  .recommendation-card__features {
+    grid-template-columns: 1fr;
+  }
+
+  .recommendation-card__features li {
+    min-height: 0;
+  }
+}
