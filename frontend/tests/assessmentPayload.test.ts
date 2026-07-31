@@ -19,7 +19,8 @@ const validPayload: AssessmentPayload = {
     {
       id: 'north-star',
       name: 'North Star Casino',
-      description: 'A simple choice for new players with a broad selection of slots.',
+      description:
+        'A simple choice for new players with a broad selection of slots.',
       features: ['Mobile app'],
       bonus: {
         title: 'Welcome bonus',

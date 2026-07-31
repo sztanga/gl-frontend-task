@@ -12,16 +12,13 @@
 
 <script setup lang="ts">
 interface AnswerOptionProps {
-  label: string;
-  selected?: boolean;
+  label: string
+  selected?: boolean
 }
 
-const {
-  label,
-  selected = false,
-} = defineProps<AnswerOptionProps>();
+const { label, selected = false } = defineProps<AnswerOptionProps>()
 
 const emit = defineEmits<{
-  select: [];
-}>();
+  select: []
+}>()
 </script>

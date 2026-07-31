@@ -1,16 +1,10 @@
 <template>
-  <section
-    class="question-panel"
-    :aria-labelledby="`question-${question.id}`"
-  >
+  <section class="question-panel" :aria-labelledby="`question-${question.id}`">
     <div class="question-panel__intro">
       <p class="question-panel__count">
         Question {{ questionNumber }} of {{ totalQuestions }}
       </p>
-      <h2
-        :id="`question-${question.id}`"
-        class="question-panel__title"
-      >
+      <h2 :id="`question-${question.id}`" class="question-panel__title">
         {{ question.title }}
       </h2>
       <p class="question-panel__instruction">
@@ -48,14 +42,14 @@
 import type {
   AssessmentOptionId,
   AssessmentQuestion,
-} from "../../../shared/types";
+} from '../../../shared/types'
 
 interface QuestionPanelProps {
-  question: AssessmentQuestion;
-  questionNumber: number;
-  selectedAnswer?: AssessmentOptionId;
-  totalQuestions: number;
-  validationMessage: string | null;
+  question: AssessmentQuestion
+  questionNumber: number
+  selectedAnswer?: AssessmentOptionId
+  totalQuestions: number
+  validationMessage: string | null
 }
 
 const {
@@ -64,9 +58,9 @@ const {
   selectedAnswer,
   totalQuestions,
   validationMessage,
-} = defineProps<QuestionPanelProps>();
+} = defineProps<QuestionPanelProps>()
 
 const emit = defineEmits<{
-  select: [answerId: AssessmentOptionId];
-}>();
+  select: [answerId: AssessmentOptionId]
+}>()
 </script>

@@ -7,7 +7,11 @@
   padding: 3rem;
   color: var(--ivory);
   background:
-    radial-gradient(circle at 78% 50%, rgb(224 189 115 / 10%), transparent 24rem),
+    radial-gradient(
+      circle at 78% 50%,
+      rgb(224 189 115 / 10%),
+      transparent 24rem
+    ),
     linear-gradient(135deg, #0b0909 0%, #160a0d 64%, #350e17 100%);
   justify-items: center;
 }
@@ -24,7 +28,7 @@
   box-shadow:
     0 0 0 clamp(3rem, 7vw, 7rem) rgb(224 189 115 / 4%),
     0 0 0 clamp(7rem, 14vw, 14rem) rgb(224 189 115 / 2%);
-  content: "";
+  content: '';
   transform: translateY(-50%);
 }
 
@@ -35,7 +39,7 @@
   width: 4rem;
   height: 1px;
   background: var(--brass);
-  content: "";
+  content: '';
   opacity: 0.7;
 }
 

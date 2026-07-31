@@ -6,36 +6,23 @@
       :disabled="!canGoBack"
       @click="emit('back')"
     >
-      <span
-        class="finder-navigation__icon"
-        aria-hidden="true"
-      >
-        ←
-      </span>
+      <span class="finder-navigation__icon" aria-hidden="true"> ← </span>
     </BaseButton>
-    <BaseButton
-      aria-label="Next"
-      @click="emit('next')"
-    >
-      <span
-        class="finder-navigation__icon"
-        aria-hidden="true"
-      >
-        →
-      </span>
+    <BaseButton aria-label="Next" @click="emit('next')">
+      <span class="finder-navigation__icon" aria-hidden="true"> → </span>
     </BaseButton>
   </div>
 </template>
 
 <script setup lang="ts">
 interface FinderNavigationProps {
-  canGoBack: boolean;
+  canGoBack: boolean
 }
 
-defineProps<FinderNavigationProps>();
+defineProps<FinderNavigationProps>()
 
 const emit = defineEmits<{
-  back: [];
-  next: [];
-}>();
+  back: []
+  next: []
+}>()
 </script>

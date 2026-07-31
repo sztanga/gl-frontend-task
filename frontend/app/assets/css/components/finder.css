@@ -67,7 +67,7 @@
   width: calc(100% - 2.5rem);
   height: 2px;
   background: rgb(224 189 115 / 25%);
-  content: "";
+  content: '';
 }
 
 .finder-progress__list .progress-step--completed::after {
@@ -164,7 +164,7 @@
   min-height: 11rem;
   align-self: center;
   justify-self: center;
-  grid-template-areas: "content";
+  grid-template-areas: 'content';
 }
 
 .finder-state--loading .finder-state__small-text,
@@ -190,9 +190,9 @@
   align-self: center;
   justify-self: center;
   grid-template-areas:
-    "label"
-    "message"
-    "action";
+    'label'
+    'message'
+    'action';
   grid-template-rows: auto 1fr auto;
 }
 
@@ -224,8 +224,8 @@
   align-self: center;
   justify-self: center;
   grid-template-areas:
-    "label"
-    "message";
+    'label'
+    'message';
   grid-template-rows: auto 1fr;
 }
 

@@ -21,9 +21,7 @@
         class="finder-state finder-state--loading"
         aria-live="polite"
       >
-        <p class="finder-state__small-text">
-          Loading
-        </p>
+        <p class="finder-state__small-text">Loading</p>
         <h2>Preparing your casino finder…</h2>
       </section>
 
@@ -32,25 +30,19 @@
         class="finder-state finder-state--error"
         role="alert"
       >
-        <p class="finder-state__small-text">
-          Something went wrong
-        </p>
+        <p class="finder-state__small-text">Something went wrong</p>
         <div class="finder-state__message">
           <h2>We could not load the casino finder.</h2>
           <p>Check that the API is running, then try again.</p>
         </div>
-        <BaseButton @click="retry">
-          Try again
-        </BaseButton>
+        <BaseButton @click="retry"> Try again </BaseButton>
       </section>
 
       <section
         v-else-if="hasEmptyData"
         class="finder-state finder-state--empty"
       >
-        <p class="finder-state__small-text">
-          No results
-        </p>
+        <p class="finder-state__small-text">No results</p>
         <div class="finder-state__message">
           <h2>The casino finder has no questions or casinos yet.</h2>
           <p>Please try again later.</p>
@@ -76,28 +68,17 @@
         @start-over="startOver"
       />
 
-      <section
-        v-else
-        class="finder-state"
-      >
+      <section v-else class="finder-state">
         <h2>The casino finder is unavailable.</h2>
-        <BaseButton @click="retry">
-          Try again
-        </BaseButton>
+        <BaseButton @click="retry"> Try again </BaseButton>
       </section>
     </div>
   </main>
 </template>
 
 <script setup lang="ts">
-const {
-  casinos,
-  error,
-  hasEmptyData,
-  isLoading,
-  questions,
-  refresh,
-} = useAssessment();
+const { casinos, error, hasEmptyData, isLoading, questions, refresh } =
+  useAssessment()
 
 const {
   canGoBack,
@@ -111,9 +92,9 @@ const {
   selectAnswer,
   startOver,
   validationMessage,
-} = useCasinoFinder(questions, casinos);
+} = useCasinoFinder(questions, casinos)
 
 const retry = (): void => {
-  void refresh();
-};
+  void refresh()
+}
 </script>

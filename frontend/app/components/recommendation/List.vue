@@ -1,27 +1,15 @@
 <template>
-  <section
-    class="recommendation-list"
-    aria-labelledby="recommendation-title"
-  >
+  <section class="recommendation-list" aria-labelledby="recommendation-title">
     <header class="recommendation-list__header">
       <div class="recommendation-list__intro">
-        <p class="recommendation-list__small-text">
-          Your results
-        </p>
+        <p class="recommendation-list__small-text">Your results</p>
         <div class="recommendation-list__heading">
-          <h2 id="recommendation-title">
-            Casino recommendations
-          </h2>
-          <p>
-            Ranked by how closely each casino matches your answers.
-          </p>
+          <h2 id="recommendation-title">Casino recommendations</h2>
+          <p>Ranked by how closely each casino matches your answers.</p>
         </div>
       </div>
 
-      <BaseButton
-        variant="secondary"
-        @click="emit('startOver')"
-      >
+      <BaseButton variant="secondary" @click="emit('startOver')">
         Start over
       </BaseButton>
     </header>
@@ -42,15 +30,15 @@
 </template>
 
 <script setup lang="ts">
-import type { CasinoRecommendation } from "../../../shared/types";
+import type { CasinoRecommendation } from '../../../shared/types'
 
 interface RecommendationListProps {
-  recommendations: CasinoRecommendation[];
+  recommendations: CasinoRecommendation[]
 }
 
-defineProps<RecommendationListProps>();
+defineProps<RecommendationListProps>()
 
 const emit = defineEmits<{
-  startOver: [];
-}>();
+  startOver: []
+}>()
 </script>

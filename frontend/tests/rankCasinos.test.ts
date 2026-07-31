@@ -50,9 +50,11 @@ describe('rankCasinos', () => {
 
     const recommendations = rankCasinos(casinos, ['new-player'])
 
-    expect(
-      recommendations.map(({ casino }) => casino.id),
-    ).toEqual(['first', 'second', 'third'])
+    expect(recommendations.map(({ casino }) => casino.id)).toEqual([
+      'first',
+      'second',
+      'third',
+    ])
   })
 
   it('does not mutate the original casino array', () => {

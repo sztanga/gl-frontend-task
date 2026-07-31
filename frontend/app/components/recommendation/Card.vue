@@ -8,10 +8,7 @@
       class="recommendation-card"
       :class="{ 'recommendation-card--recommended': recommended }"
     >
-      <p
-        v-if="recommended"
-        class="recommendation-card__recommended-label"
-      >
+      <p v-if="recommended" class="recommendation-card__recommended-label">
         Recommended
       </p>
 
@@ -20,10 +17,7 @@
       </header>
 
       <ul class="recommendation-card__features">
-        <li
-          v-for="feature in recommendation.casino.features"
-          :key="feature"
-        >
+        <li v-for="feature in recommendation.casino.features" :key="feature">
           <BaseInfoBlock :title="feature" />
         </li>
       </ul>
@@ -53,17 +47,17 @@
 </template>
 
 <script setup lang="ts">
-import type { CasinoRecommendation } from "../../../shared/types";
+import type { CasinoRecommendation } from '../../../shared/types'
 
 interface RecommendationCardProps {
-  rank: number;
-  recommendation: CasinoRecommendation;
-  recommended?: boolean;
+  rank: number
+  recommendation: CasinoRecommendation
+  recommended?: boolean
 }
 
 const {
   rank,
   recommendation,
   recommended = false,
-} = defineProps<RecommendationCardProps>();
+} = defineProps<RecommendationCardProps>()
 </script>

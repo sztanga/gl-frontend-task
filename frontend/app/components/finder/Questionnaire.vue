@@ -26,22 +26,22 @@
 import type {
   AssessmentOptionId,
   AssessmentQuestion,
-} from "../../../shared/types";
+} from '../../../shared/types'
 
 interface FinderQuestionnaireProps {
-  canGoBack: boolean;
-  currentAnswer?: AssessmentOptionId;
-  currentQuestion: AssessmentQuestion;
-  currentQuestionIndex: number;
-  questions: AssessmentQuestion[];
-  validationMessage: string | null;
+  canGoBack: boolean
+  currentAnswer?: AssessmentOptionId
+  currentQuestion: AssessmentQuestion
+  currentQuestionIndex: number
+  questions: AssessmentQuestion[]
+  validationMessage: string | null
 }
 
-defineProps<FinderQuestionnaireProps>();
+defineProps<FinderQuestionnaireProps>()
 
 const emit = defineEmits<{
-  back: [];
-  next: [];
-  select: [answerId: AssessmentOptionId];
-}>();
+  back: []
+  next: []
+  select: [answerId: AssessmentOptionId]
+}>()
 </script>
