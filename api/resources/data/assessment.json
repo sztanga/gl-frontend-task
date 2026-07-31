@@ -70,33 +70,20 @@
       "id": "north-star",
       "name": "North Star Casino",
       "description": "A simple choice for new players with a broad selection of slots.",
-      "features": [
-        "2,000+ games",
-        "Mobile app",
-        "24/7 support"
-      ],
+      "features": ["2,000+ games", "Mobile app", "24/7 support"],
       "bonus": {
         "title": "100% match up to $500",
         "terms": "18+. New customers only. Minimum deposit and wagering requirements apply.",
         "ctaLabel": "Claim bonus",
         "ctaUrl": "https://example.com/north-star"
       },
-      "matchingAnswers": [
-        "new-player",
-        "welcome-bonus",
-        "slots",
-        "mobile"
-      ]
+      "matchingAnswers": ["new-player", "welcome-bonus", "slots", "mobile"]
     },
     {
       "id": "harbour-bet",
       "name": "Harbour Bet",
       "description": "Fast withdrawals and a strong sportsbook for experienced players.",
-      "features": [
-        "Fast withdrawals",
-        "Same-game parlays",
-        "Live support"
-      ],
+      "features": ["Fast withdrawals", "Same-game parlays", "Live support"],
       "bonus": {
         "title": "Bet $20, get $100",
         "terms": "18+. New customers only. Qualifying bet and wagering requirements apply.",
@@ -137,11 +124,7 @@
       "id": "summit-play",
       "name": "Summit Play",
       "description": "A complete desktop casino focused on live games and quick payments.",
-      "features": [
-        "Premium live tables",
-        "Fast payments",
-        "Loyalty rewards"
-      ],
+      "features": ["Premium live tables", "Fast payments", "Loyalty rewards"],
       "bonus": {
         "title": "50% match up to $1,000",
         "terms": "18+. New customers only. Minimum deposit and wagering requirements apply.",

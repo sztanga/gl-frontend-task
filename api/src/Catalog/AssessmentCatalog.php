@@ -22,19 +22,32 @@ final readonly class AssessmentCatalog
     public function getData(): array
     {
         if (!is_readable($this->catalogPath)) {
-            throw new RuntimeException(sprintf('Assessment data is not readable: %s', $this->catalogPath));
+            throw new RuntimeException(
+                sprintf(
+                    'Assessment data is not readable: %s',
+                    $this->catalogPath,
+                ),
+            );
         }
 
         $contents = file_get_contents($this->catalogPath);
 
         if ($contents === false) {
-            throw new RuntimeException(sprintf('Assessment data could not be loaded: %s', $this->catalogPath));
+            throw new RuntimeException(
+                sprintf(
+                    'Assessment data could not be loaded: %s',
+                    $this->catalogPath,
+                ),
+            );
         }
 
         try {
             $data = json_decode($contents, true, flags: JSON_THROW_ON_ERROR);
         } catch (JsonException $exception) {
-            throw new RuntimeException('Assessment data contains invalid JSON.', previous: $exception);
+            throw new RuntimeException(
+                'Assessment data contains invalid JSON.',
+                previous: $exception,
+            );
         }
 
         if (
@@ -43,7 +56,9 @@ final readonly class AssessmentCatalog
             || !is_array($data['questions'])
             || !is_array($data['casinos'])
         ) {
-            throw new RuntimeException('Assessment data must contain questions and casinos arrays.');
+            throw new RuntimeException(
+                'Assessment data must contain questions and casinos arrays.',
+            );
         }
 
         return [
