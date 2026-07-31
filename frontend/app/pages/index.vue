@@ -1,6 +1,7 @@
 <template>
   <main
     class="page-wrapper"
+    :class="{ 'page-wrapper--recommendations': isRecommendation }"
     aria-labelledby="page-title"
   >
     <div
