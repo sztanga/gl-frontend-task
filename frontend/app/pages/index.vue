@@ -89,26 +89,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
-import type { AssessmentPayload } from "../../shared/types";
-
 const {
-  data,
+  casinos,
   error,
+  hasEmptyData,
+  isLoading,
+  questions,
   refresh,
-  status,
-} = await useFetch<AssessmentPayload>("/api/assessment");
-
-const questions = computed(() => data.value?.questions ?? []);
-const casinos = computed(() => data.value?.casinos ?? []);
-const isLoading = computed(
-  () => status.value === "idle" || status.value === "pending",
-);
-const hasEmptyData = computed(
-  () =>
-    data.value !== undefined &&
-    (questions.value.length === 0 || casinos.value.length === 0),
-);
+} = useAssessment();
 
 const {
   canGoBack,
