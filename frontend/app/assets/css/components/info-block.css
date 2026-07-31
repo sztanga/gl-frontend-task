@@ -1,0 +1,29 @@
+.info-block {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.info-block__small-text {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.info-block__title,
+.info-block__subtitle {
+  line-height: 1.25;
+}
+
+.info-block--emphasize-title .info-block__title,
+.info-block--emphasize-subtitle .info-block__subtitle {
+  color: var(--ivory);
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.info-block--emphasize-title .info-block__subtitle,
+.info-block--emphasize-subtitle .info-block__title {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}

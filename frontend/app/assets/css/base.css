@@ -16,6 +16,20 @@ body {
   background: var(--ink);
 }
 
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+}
+
 ::selection {
   color: var(--ink);
   background: var(--brass);

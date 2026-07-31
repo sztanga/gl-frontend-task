@@ -1,0 +1,40 @@
+.answer-option {
+  width: 100%;
+  min-height: 4rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(224 189 115 / 28%);
+  border-radius: 0.75rem;
+  color: var(--ivory);
+  background: rgb(244 236 220 / 5%);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.answer-option--selected {
+  border-color: var(--brass);
+  color: var(--ink);
+  background: var(--brass);
+}
+
+.answer-option:focus-visible {
+  outline: 3px solid var(--ivory);
+  outline-offset: 3px;
+}
+
+.answer-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+@media (hover: hover) {
+  .answer-option:not(:disabled, .answer-option--selected):hover {
+    border-color: var(--brass);
+    background: rgb(224 189 115 / 10%);
+  }
+}

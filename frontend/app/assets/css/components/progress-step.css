@@ -1,0 +1,46 @@
+.progress-step {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.progress-step__circle {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid rgb(224 189 115 / 35%);
+  border-radius: 50%;
+  background: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 900;
+  place-items: center;
+}
+
+.progress-step__label {
+  max-width: 9rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-transform: capitalize;
+}
+
+.progress-step--completed .progress-step__circle,
+.progress-step--current .progress-step__circle {
+  border-color: var(--brass);
+}
+
+.progress-step--completed .progress-step__circle {
+  color: var(--ink);
+  background: var(--brass);
+}
+
+.progress-step--current {
+  color: var(--ivory);
+}
+
+.progress-step--current .progress-step__circle {
+  color: var(--brass);
+  box-shadow: 0 0 0 0.3rem rgb(224 189 115 / 12%);
+}
