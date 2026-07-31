@@ -6,11 +6,11 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Casino Finder Starter',
+      title: 'Casino Finder',
       meta: [
         {
           name: 'description',
-          content: 'Casino finder starter project.',
+          content: 'Find a casino and bonus based on your preferences.',
         },
         {
           name: 'theme-color',
