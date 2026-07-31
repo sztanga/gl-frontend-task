@@ -1,0 +1,21 @@
+<div class="card">
+    <div class="card-body">
+        <h3 class="card-title">{{ title }}</h3>
+
+        {% if subtitle is defined %}
+            <h4 class="card-subtitle">{{ subtitle }}</h4>
+        {% endif %}
+
+        {% if content is defined %}
+            <p class="card-content">{{ content }}</p>
+        {% endif %}
+
+        {% if ctaUrl is defined and ctaLabel is defined %}
+            <div class="card-actions">
+                <a href="{{ ctaUrl }}" target="_blank" rel="noopener noreferrer" class="cta">
+                    {{ ctaLabel }}
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
