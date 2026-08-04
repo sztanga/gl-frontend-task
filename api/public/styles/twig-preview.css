@@ -67,7 +67,7 @@ ul {
   isolation: isolate;
   display: grid;
   min-height: 100svh;
-  overflow-x: hidden;
+  overflow-x: clip;
   padding: 3rem;
   color: var(--ivory);
   background:
