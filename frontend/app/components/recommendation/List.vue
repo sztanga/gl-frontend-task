@@ -20,6 +20,7 @@
         :key="recommendation.casino.id"
       >
         <RecommendationCard
+          v-if="recommendation.casino.bonus.title"
           :rank="recommendationIndex + 1"
           :recommendation="recommendation"
           :recommended="recommendationIndex === 0"
