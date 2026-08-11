@@ -8,11 +8,11 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'Casino Finder Starter',
+      title: 'Casino Finder',
       meta: [
         {
           name: 'description',
-          content: 'Casino finder starter project.',
+          content: 'Answer a few questions to find matching casino bonuses.',
         },
         {
           name: 'theme-color',
@@ -36,7 +36,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    apiBaseUrl: process.env.NUXT_API_BASE_URL || 'http://localhost:8080',
+    apiBaseUrl: process.env.NUXT_API_BASE_URL || 'http://localhost:8081',
   },
 
   vite: {

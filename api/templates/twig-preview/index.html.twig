@@ -1,17 +1,33 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Twig Preview{% endblock %}
+{% block title %}Casino Bonuses{% endblock %}
 
 {% block body %}
-    <main class="page" aria-labelledby="page-title">
-        <section class="page-content">
-            <h1 id="page-title">
-                Build the
-                <span>Twig bonus cards.</span>
-            </h1>
-            <p>
-                Read <code>ASSESSMENT.md</code> and replace this page with your solution.
-            </p>
-        </section>
+    <main class="page page--preview" aria-labelledby="preview-title">
+        <div class="page-content page-content--preview">
+            <header class="preview-header">
+                <p class="preview-header__eyebrow">Twig preview</p>
+                <h1 id="preview-title" class="preview-header__title">
+                    Casino
+                    <span>bonuses.</span>
+                </h1>
+                <p class="preview-header__lead">
+                    All offers from the assessment catalog, rendered with reusable Twig templates.
+                </p>
+            </header>
+
+            {% if casinos is empty %}
+                <p class="preview-empty">No casino bonuses are available right now.</p>
+            {% else %}
+                <div class="bonus-grid">
+                    {% for casino in casinos %}
+                        {% include 'components/bonus_card.html.twig' with {
+                            casino: casino,
+                            highlighted: loop.first,
+                        } only %}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
     </main>
 {% endblock %}

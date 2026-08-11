@@ -1,0 +1,48 @@
+{#
+  Reusable casino bonus card.
+  Expects:
+    - casino: object with name, features, bonus
+    - highlighted (optional bool)
+#}
+<article class="bonus-card{% if highlighted|default(false) %} bonus-card--highlighted{% endif %}">
+    <div class="bonus-card__header">
+        {% if highlighted|default(false) %}
+            <span class="bonus-card__badge">
+                <span class="bonus-card__star" aria-hidden="true">★</span>
+                Featured
+            </span>
+        {% endif %}
+
+        <h2 class="bonus-card__brand">{{ casino.name }}</h2>
+    </div>
+
+    {% if casino.features is defined and casino.features|length > 0 %}
+        <ul class="bonus-card__stats">
+            {% for feature in casino.features|slice(0, 3) %}
+                <li class="bonus-card__stat">
+                    <span class="bonus-card__stat-value">{{ feature }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="bonus-card__offer">
+        <p class="bonus-card__review">{{ casino.name }} review</p>
+        <p class="bonus-card__offer-title">{{ casino.bonus.title }}</p>
+    </div>
+
+    {% if casino.bonus.terms is defined and casino.bonus.terms %}
+        <div class="bonus-card__terms">
+            <p>{{ casino.bonus.terms }}</p>
+        </div>
+    {% endif %}
+
+    <a
+        class="bonus-card__cta"
+        href="{{ casino.bonus.ctaUrl|default('#') }}"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        {{ casino.bonus.ctaLabel|default('Play now') }}
+    </a>
+</article>

@@ -46,6 +46,10 @@ final class AssessmentControllerTest extends WebTestCase
         $client->request('GET', '/twig-preview');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Build the Twig bonus cards.');
+        self::assertSelectorTextContains('h1', 'Casino');
+        self::assertSelectorTextContains('h1', 'bonuses.');
+        self::assertSelectorTextContains('.bonus-card__brand', 'North Star Casino');
+        self::assertSelectorTextContains('.bonus-card__offer-title', '100% match up to $500');
+        self::assertSelectorExists('.bonus-card__cta');
     }
 }
