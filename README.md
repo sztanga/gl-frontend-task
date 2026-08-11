@@ -37,7 +37,7 @@ Open:
 3. `matchCasinos` scores each casino by counting how many selected option ids appear in `matchingAnswers`, keeps only scores above zero, then sorts highest first (stable API order on ties).
 4. Results render ranked Figma-style bonus cards (`BonusCard`) with loading, empty and error states handled by `StatePanel`.
 
-Reusable pieces live under `frontend/app/components/`. No extra client libraries were added.
+Reusable pieces live under `frontend/app/components/`. The app is written in TypeScript. No extra client UI libraries were added.
 
 ### Twig preview (`/twig-preview`)
 
@@ -53,6 +53,7 @@ Frontend:
 
 ```bash
 docker compose run --rm frontend pnpm test
+docker compose run --rm frontend pnpm typecheck
 ```
 
 API:

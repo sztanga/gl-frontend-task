@@ -1,16 +1,12 @@
-<script setup>
-defineProps({
-  label: {
-    type: String,
-    required: true,
-  },
-  selected: {
-    type: Boolean,
-    default: false,
-  },
-})
+<script setup lang="ts">
+defineProps<{
+  label: string
+  selected?: boolean
+}>()
 
-defineEmits(['select'])
+defineEmits<{
+  select: []
+}>()
 </script>
 
 <template>

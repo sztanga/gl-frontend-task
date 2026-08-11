@@ -1,18 +1,9 @@
-<script setup>
-defineProps({
-  current: {
-    type: Number,
-    required: true,
-  },
-  total: {
-    type: Number,
-    required: true,
-  },
-  ratio: {
-    type: Number,
-    required: true,
-  },
-})
+<script setup lang="ts">
+defineProps<{
+  current: number
+  total: number
+  ratio: number
+}>()
 </script>
 
 <template>

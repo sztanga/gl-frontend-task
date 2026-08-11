@@ -1,20 +1,18 @@
-<script setup>
-defineProps({
-  canGoBack: {
-    type: Boolean,
-    default: false,
-  },
-  canNext: {
-    type: Boolean,
-    default: false,
-  },
-  nextLabel: {
-    type: String,
-    default: 'Next',
-  },
+<script setup lang="ts">
+withDefaults(defineProps<{
+  canGoBack?: boolean
+  canNext?: boolean
+  nextLabel?: string
+}>(), {
+  canGoBack: false,
+  canNext: false,
+  nextLabel: 'Next',
 })
 
-defineEmits(['back', 'next'])
+defineEmits<{
+  back: []
+  next: []
+}>()
 </script>
 
 <template>

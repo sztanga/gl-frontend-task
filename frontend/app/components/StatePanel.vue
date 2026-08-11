@@ -1,25 +1,20 @@
-<script setup>
-defineProps({
-  variant: {
-    type: String,
-    required: true,
-    validator: value => ['loading', 'empty', 'error'].includes(value),
-  },
-  message: {
-    type: String,
-    default: '',
-  },
-})
+<script setup lang="ts">
+const props = defineProps<{
+  variant: 'loading' | 'empty' | 'error'
+  message?: string
+}>()
 
-defineEmits(['retry'])
+defineEmits<{
+  retry: []
+}>()
 
-const titles = {
+const titles: Record<typeof props.variant, string> = {
   loading: 'Loading recommendations…',
   empty: 'No casinos available',
   error: 'Something went wrong',
 }
 
-const defaults = {
+const defaults: Record<typeof props.variant, string> = {
   loading: 'Fetching questions and casino offers.',
   empty: 'The assessment catalog came back empty. Try again later.',
   error: 'We could not load the assessment data.',
@@ -27,7 +22,11 @@ const defaults = {
 </script>
 
 <template>
-  <section class="state-panel" :aria-busy="variant === 'loading'" :aria-live="variant === 'loading' ? 'polite' : 'assertive'">
+  <section
+    class="state-panel"
+    :aria-busy="variant === 'loading'"
+    :aria-live="variant === 'loading' ? 'polite' : 'assertive'"
+  >
     <div v-if="variant === 'loading'" class="state-panel__spinner" aria-hidden="true" />
 
     <h1 class="state-panel__title">

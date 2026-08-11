@@ -1,14 +1,21 @@
-function isObject(value) {
+import type {
+  AssessmentOption,
+  AssessmentPayload,
+  AssessmentQuestion,
+  Casino,
+} from '../../app/types/assessment'
+
+function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function isOption(value) {
+function isOption(value: unknown): value is AssessmentOption {
   return isObject(value)
     && typeof value.id === 'string'
     && typeof value.label === 'string'
 }
 
-function isQuestion(value) {
+function isQuestion(value: unknown): value is AssessmentQuestion {
   return isObject(value)
     && typeof value.id === 'string'
     && typeof value.title === 'string'
@@ -17,16 +24,17 @@ function isQuestion(value) {
     && value.options.every(isOption)
 }
 
-function isCasino(value) {
+function isCasino(value: unknown): value is Casino {
   return isObject(value)
     && typeof value.id === 'string'
     && typeof value.name === 'string'
     && isObject(value.bonus)
+    && typeof value.bonus.title === 'string'
     && Array.isArray(value.matchingAnswers)
     && value.matchingAnswers.every(answer => typeof answer === 'string')
 }
 
-export function isAssessmentPayload(value) {
+export function isAssessmentPayload(value: unknown): value is AssessmentPayload {
   return isObject(value)
     && Array.isArray(value.questions)
     && value.questions.length > 0

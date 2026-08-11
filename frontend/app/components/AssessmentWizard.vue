@@ -1,36 +1,21 @@
-<script setup>
-defineProps({
-  currentQuestion: {
-    type: Object,
-    required: true,
-  },
-  selectedOptionId: {
-    type: String,
-    default: null,
-  },
-  progress: {
-    type: Object,
-    required: true,
-  },
-  canGoBack: {
-    type: Boolean,
-    default: false,
-  },
-  canNext: {
-    type: Boolean,
-    default: false,
-  },
-  validationMessage: {
-    type: String,
-    default: '',
-  },
-  isLastStep: {
-    type: Boolean,
-    default: false,
-  },
-})
+<script setup lang="ts">
+import type { AssessmentQuestion, QuizProgress } from '~/types/assessment'
 
-defineEmits(['select', 'back', 'next'])
+defineProps<{
+  currentQuestion: AssessmentQuestion
+  selectedOptionId?: string | null
+  progress: QuizProgress
+  canGoBack?: boolean
+  canNext?: boolean
+  validationMessage?: string
+  isLastStep?: boolean
+}>()
+
+defineEmits<{
+  select: [optionId: string]
+  back: []
+  next: []
+}>()
 </script>
 
 <template>

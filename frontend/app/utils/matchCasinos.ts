@@ -1,12 +1,13 @@
+import type { Casino, QuizAnswers, RankedCasino } from '~/types/assessment'
+
 /**
  * Rank casinos by how many selected answer option ids appear in matchingAnswers.
  * Only casinos with at least one match are returned. Ties keep the original API order.
- *
- * @param {Array<{ id: string, matchingAnswers?: string[] }>} casinos
- * @param {Record<string, string>} answers map of questionId -> optionId
- * @returns {Array<object & { matchScore: number }>}
  */
-export function matchCasinos(casinos, answers) {
+export function matchCasinos(
+  casinos: Casino[],
+  answers: QuizAnswers,
+): RankedCasino[] {
   if (!Array.isArray(casinos) || casinos.length === 0) {
     return []
   }

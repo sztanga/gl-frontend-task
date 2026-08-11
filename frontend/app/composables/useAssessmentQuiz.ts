@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
-import { matchCasinos } from '~/utils/matchCasinos.js'
+import type { AssessmentPayload, QuizAnswers, QuizPhase } from '~/types/assessment'
+import { matchCasinos } from '~/utils/matchCasinos'
 
 export function useAssessmentQuiz() {
   const {
@@ -7,19 +8,19 @@ export function useAssessmentQuiz() {
     pending,
     error,
     refresh,
-  } = useFetch('/api/assessment', {
+  } = useFetch<AssessmentPayload>('/api/assessment', {
     key: 'assessment',
   })
 
   const stepIndex = ref(0)
-  const answers = ref({})
+  const answers = ref<QuizAnswers>({})
   const showResults = ref(false)
   const validationMessage = ref('')
 
   const questions = computed(() => data.value?.questions ?? [])
   const casinos = computed(() => data.value?.casinos ?? [])
 
-  const phase = computed(() => {
+  const phase = computed<QuizPhase>(() => {
     if (pending.value) {
       return 'loading'
     }
@@ -67,7 +68,7 @@ export function useAssessmentQuiz() {
 
   const rankedCasinos = computed(() => matchCasinos(casinos.value, answers.value))
 
-  function selectOption(optionId) {
+  function selectOption(optionId: string) {
     const question = currentQuestion.value
     if (!question || typeof optionId !== 'string') {
       return

@@ -1,17 +1,13 @@
-<script setup>
-const props = defineProps({
-  casino: {
-    type: Object,
-    required: true,
-  },
-  highlighted: {
-    type: Boolean,
-    default: false,
-  },
-  showMatchScore: {
-    type: Boolean,
-    default: false,
-  },
+<script setup lang="ts">
+import type { RankedCasino } from '~/types/assessment'
+
+const props = withDefaults(defineProps<{
+  casino: RankedCasino
+  highlighted?: boolean
+  showMatchScore?: boolean
+}>(), {
+  highlighted: false,
+  showMatchScore: false,
 })
 
 const features = computed(() => {
@@ -19,7 +15,7 @@ const features = computed(() => {
   return list.slice(0, 3)
 })
 
-const bonus = computed(() => props.casino.bonus || {})
+const bonus = computed(() => props.casino.bonus || { title: '' })
 
 const ctaLabel = computed(() => bonus.value.ctaLabel || `Play at ${props.casino.name}`)
 const ctaUrl = computed(() => bonus.value.ctaUrl || '#')

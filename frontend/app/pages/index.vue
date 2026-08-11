@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 const {
   phase,
   error,
@@ -27,8 +27,10 @@ const errorMessage = computed(() => {
     return ''
   }
 
-  return error.value?.data?.message
-    || error.value?.message
+  const fetchError = error.value as { data?: { message?: string }, message?: string }
+
+  return fetchError.data?.message
+    || fetchError.message
     || 'We could not load the assessment data.'
 })
 </script>

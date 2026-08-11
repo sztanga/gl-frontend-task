@@ -1,12 +1,13 @@
-<script setup>
-defineProps({
-  casinos: {
-    type: Array,
-    required: true,
-  },
-})
+<script setup lang="ts">
+import type { RankedCasino } from '~/types/assessment'
 
-defineEmits(['restart'])
+defineProps<{
+  casinos: RankedCasino[]
+}>()
+
+defineEmits<{
+  restart: []
+}>()
 </script>
 
 <template>

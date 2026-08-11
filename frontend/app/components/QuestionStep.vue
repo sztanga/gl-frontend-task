@@ -1,24 +1,16 @@
-<script setup>
-defineProps({
-  title: {
-    type: String,
-    required: true,
-  },
-  options: {
-    type: Array,
-    required: true,
-  },
-  selectedOptionId: {
-    type: String,
-    default: null,
-  },
-  validationMessage: {
-    type: String,
-    default: '',
-  },
-})
+<script setup lang="ts">
+import type { AssessmentOption } from '~/types/assessment'
 
-defineEmits(['select'])
+defineProps<{
+  title: string
+  options: AssessmentOption[]
+  selectedOptionId?: string | null
+  validationMessage?: string
+}>()
+
+defineEmits<{
+  select: [optionId: string]
+}>()
 </script>
 
 <template>
