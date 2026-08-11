@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { isAssessmentPayload } from '../server/utils/assessmentPayload.js'
+import { isAssessmentPayload } from '../server/utils/assessmentPayload'
+import type { AssessmentPayload } from '../app/types/assessment'
 
-const validPayload = {
+const validPayload: AssessmentPayload = {
   questions: [
     {
       id: 'experience',
@@ -39,8 +40,9 @@ describe('isAssessmentPayload', () => {
   })
 
   it('rejects a casino without matching answers', () => {
-    const payload = structuredClone(validPayload)
-    delete payload.casinos[0].matchingAnswers
+    const payload = structuredClone(validPayload) as Record<string, unknown>
+    const casinos = payload.casinos as Array<Record<string, unknown>>
+    delete casinos[0].matchingAnswers
 
     expect(isAssessmentPayload(payload)).toBe(false)
   })
