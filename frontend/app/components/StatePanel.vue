@@ -1,6 +1,8 @@
 <script setup lang="ts">
-const props = defineProps<{
-  variant: 'loading' | 'empty' | 'error'
+type StateVariant = 'loading' | 'empty' | 'error'
+
+defineProps<{
+  variant: StateVariant
   message?: string
 }>()
 
@@ -8,13 +10,13 @@ defineEmits<{
   retry: []
 }>()
 
-const titles: Record<typeof props.variant, string> = {
+const titles: Record<StateVariant, string> = {
   loading: 'Loading recommendations…',
   empty: 'No casinos available',
   error: 'Something went wrong',
 }
 
-const defaults: Record<typeof props.variant, string> = {
+const defaults: Record<StateVariant, string> = {
   loading: 'Fetching questions and casino offers.',
   empty: 'The assessment catalog came back empty. Try again later.',
   error: 'We could not load the assessment data.',

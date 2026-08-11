@@ -21,10 +21,19 @@ docker compose up --build
 
 ```bash
 docker compose run --rm frontend pnpm test
+docker compose run --rm frontend pnpm lint
 docker compose run --rm frontend pnpm typecheck
 docker compose run --rm frontend pnpm build
 docker compose run --rm api php vendor/bin/phpunit
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the same gates on every push and pull request:
+
+- `frontend / lint` - `pnpm lint`
+- `frontend / typecheck` - `pnpm typecheck`
+- `frontend / build` - `pnpm build`
+- `php / test` - PHPUnit
+- `php / build` - Composer install + validate
 
 ## Structure
 
