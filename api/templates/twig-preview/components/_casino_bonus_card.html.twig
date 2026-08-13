@@ -1,17 +1,6 @@
-<article class="bonus-card bonus-card--tone-{{ (rank - 1) % 4 }}{% if featured|default(false) %} bonus-card--featured{% endif %}">
+<article class="bonus-card{% if featured|default(false) %} bonus-card--featured{% endif %}">
     <div class="bonus-card__brand">
-        <span class="bonus-card__badge">
-            {% if featured|default(false) %}
-                Featured offer
-            {% else %}
-                Offer #{{ rank }}
-            {% endif %}
-        </span>
-        <div class="bonus-card__logo" aria-hidden="true">
-            {% for word in casino.name|split(' ')|slice(0, 2) %}{{ word|first|upper }}{% endfor %}
-        </div>
         <div>
-            <p class="bonus-card__kicker">Casino bonus</p>
             <h2 class="bonus-card__title">{{ casino.name }}</h2>
         </div>
     </div>
@@ -30,10 +19,7 @@
         <strong class="bonus-card__bonus-title">{{ casino.bonus.title }}</strong>
     </div>
 
-    <div class="bonus-card__terms">
-        <span class="bonus-card__terms-label">Offer terms</span>
-        <p class="bonus-card__terms-text">{{ casino.bonus.terms }}</p>
-    </div>
+    <p class="bonus-card__terms">{{ casino.bonus.terms }}</p>
 
     <a class="bonus-card__cta" href="{{ casino.bonus.ctaUrl }}" target="_blank" rel="noreferrer">
         {{ casino.bonus.ctaLabel }}

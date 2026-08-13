@@ -1,10 +1,10 @@
 <template>
   <section
-    class="@container rounded-pg border border-pg-border bg-pg-panel shadow-panel"
+    class="@container mx-auto w-full rounded-pg border border-pg-border bg-pg-panel shadow-panel"
     aria-labelledby="results-title"
   >
-    <div class="grid gap-5 p-5 @3xl:p-8">
-      <div class="flex flex-col items-start justify-between gap-5 @3xl:flex-row">
+    <div class="grid justify-items-center gap-5 p-5 text-center @3xl:p-8">
+      <div class="flex max-w-2xl flex-col items-center gap-5">
         <div>
           <p class="mb-2 text-xs font-black uppercase tracking-wide text-pg-yellow-dark">
             Your result
@@ -12,7 +12,7 @@
           <h2 id="results-title" class="font-heading m-0 text-5xl leading-none @3xl:text-6xl">
             {{ bestMatch ? 'Your best casino match' : 'No casino match found' }}
           </h2>
-          <p class="mt-2.5 max-w-2xl leading-normal text-pg-muted">
+          <p class="mt-2.5 leading-normal text-pg-muted">
             {{ bestMatch
               ? 'Your answers changed the ranking below. Start over any time to compare another path.'
               : 'Try a different answer combination to find a closer match from the available bonuses.' }}
@@ -38,7 +38,7 @@
       />
 
       <template v-else>
-        <div class="w-full max-w-sm">
+        <div class="flex justify-center w-full">
           <CasinoBonusCard
             :casino="bestMatch.casino"
             :score="bestMatch.score"
@@ -48,11 +48,11 @@
           />
         </div>
 
-        <div v-if="alternatives.length > 0" class="grid gap-3.5">
+        <div v-if="alternatives.length > 0" class="grid justify-items-center gap-3.5">
           <h3 class="font-heading mt-2.5 text-4xl leading-none">
             Other close matches
           </h3>
-          <div class="grid grid-cols-1 gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3">
+          <div class="grid grid-cols-1 justify-items-center gap-4 @2xl:grid-cols-3">
             <CasinoBonusCard
               v-for="(recommendation, index) in alternatives"
               :key="recommendation.casino.id"

@@ -1,19 +1,13 @@
 <template>
   <article
     class="bonus-card"
-    :class="cardClass"
+    :class="{ 'bonus-card--featured': featured }"
   >
     <div class="bonus-card__brand">
       <span class="bonus-card__badge">
         {{ badgeLabel }}
       </span>
-      <div class="bonus-card__logo" aria-hidden="true">
-        {{ initials }}
-      </div>
       <div>
-        <p class="bonus-card__kicker">
-          {{ kicker }}
-        </p>
         <h3 class="bonus-card__title">
           {{ casino.name }}
         </h3>
@@ -40,12 +34,9 @@
       </strong>
     </div>
 
-    <div class="bonus-card__terms">
-      <span class="bonus-card__terms-label">Offer terms</span>
-      <p class="bonus-card__terms-text">
-        {{ casino.bonus.terms }}
-      </p>
-    </div>
+    <p class="bonus-card__terms">
+      {{ casino.bonus.terms }}
+    </p>
 
     <a
       class="bonus-card__cta"
@@ -81,28 +72,6 @@ const props = defineProps({
     default: false,
   },
 })
-
-const toneClass = computed(() => {
-  const source = props.rank === null ? 0 : props.rank - 1
-
-  return `bonus-card--tone-${source % 4}`
-})
-
-const cardClass = computed(() => {
-  return {
-    [toneClass.value]: true,
-    'bonus-card--featured': props.featured,
-  }
-})
-
-const initials = computed(() => props.casino.name
-  .split(/\s+/)
-  .filter(Boolean)
-  .slice(0, 2)
-  .map(word => word.charAt(0).toUpperCase())
-  .join(''))
-
-const kicker = computed(() => (props.featured ? 'Recommended casino' : 'Casino bonus'))
 
 const badgeLabel = computed(() => {
   if (typeof props.score === 'number' && typeof props.totalAnswers === 'number') {

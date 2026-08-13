@@ -48,14 +48,24 @@
     <BaseModal
       :open="isResultsModalOpen"
       aria-label="Casino finder results"
+      panel-class="casino-finder__results-modal"
       @close="isResultsModalOpen = false"
     >
-      <SearchResults
-        :best-match="recommendationResult.bestMatch"
-        :alternatives="recommendationResult.alternatives"
-        :total-answers="selectedAnswerIds.length"
-        @restart="restart"
-      />
+      <div class="casino-finder__results-modal-body">
+        <img
+          class="casino-finder__results-modal-dots"
+          src="/images/promoguy/dots-background.svg"
+          alt=""
+          aria-hidden="true"
+        >
+        <SearchResults
+          class="casino-finder__results"
+          :best-match="recommendationResult.bestMatch"
+          :alternatives="recommendationResult.alternatives"
+          :total-answers="selectedAnswerIds.length"
+          @restart="restart"
+        />
+      </div>
     </BaseModal>
   </section>
 </template>

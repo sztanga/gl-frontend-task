@@ -94,6 +94,15 @@ a:focus-visible {
   background: var(--color-pg-yellow);
 }
 
+.base-modal__backdrop {
+  padding: 20px;
+}
+
+.base-modal__dialog {
+  max-width: min(1120px, calc(100vw - 40px));
+  max-height: calc(100svh - 40px);
+}
+
 .casino-finder__hero {
   background: url("/images/promoguy/hero-stadium-background.webp") center / cover no-repeat;
 }
@@ -113,6 +122,34 @@ a:focus-visible {
 
 .casino-finder__title-transition {
   view-transition-name: casino-finder-title;
+}
+
+.casino-finder__results-modal {
+  position: relative;
+}
+
+.casino-finder__results-modal-body {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  min-height: 100%;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.casino-finder__results-modal-dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: min(240px, 38vw);
+  height: auto;
+  pointer-events: none;
+}
+
+.casino-finder__results {
+  width: min(100%, 960px);
+  margin-inline: auto;
 }
 
 ::view-transition-group(root),

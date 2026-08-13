@@ -10,12 +10,15 @@
     >
       <div
         v-if="open"
-        class="fixed inset-0 z-50 grid place-items-center bg-pg-ink/75 p-4"
+        class="base-modal__backdrop fixed inset-0 z-50 grid place-items-center bg-pg-ink/75"
         @click.self="handleBackdropClick"
       >
         <div
           ref="dialogRef"
-          class="max-h-screen w-full max-w-5xl overflow-y-auto rounded-pg bg-pg-panel shadow-panel outline-none"
+          :class="[
+            'base-modal__dialog w-full overflow-y-auto rounded-pg bg-pg-panel shadow-panel outline-none',
+            panelClass,
+          ]"
           role="dialog"
           aria-modal="true"
           :aria-label="ariaLabel"
@@ -45,6 +48,10 @@ const props = defineProps({
   closeOnEscape: {
     type: Boolean,
     default: false,
+  },
+  panelClass: {
+    type: [String, Array, Object],
+    default: '',
   },
 })
 

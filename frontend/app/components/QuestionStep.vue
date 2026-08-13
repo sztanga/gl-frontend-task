@@ -11,7 +11,7 @@
         <h2
           :id="`question-${question.id}`"
           :key="`copy-${question.id}`"
-          class="casino-finder__title-transition animate-question-copy font-heading m-0 max-w-3xl text-5xl leading-none text-pg-panel @3xl:text-7xl"
+          class="casino-finder__title-transition animate-question-copy font-heading m-0 max-w-3xl text-5xl leading-none text-pg-panel @3xl:text-6xl"
         >
           {{ question.title }}
         </h2>
