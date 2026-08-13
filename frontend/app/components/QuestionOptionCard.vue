@@ -15,13 +15,12 @@
       leave-to-class="opacity-0 scale-75"
       @after-enter="handleSelectionEnterEnd"
     >
-      <span
+      <CircleCheckmarkIcon
         v-if="selected"
-        class="absolute right-3 top-3 grid size-7 place-items-center rounded-md border-2 border-pg-green bg-pg-green text-sm font-black leading-none text-pg-panel"
+        class="absolute right-3 top-3 size-7 text-pg-green"
+        fill="currentColor"
         aria-hidden="true"
-      >
-        ✓
-      </span>
+      />
     </Transition>
     <span class="pr-8 text-lg font-black leading-tight">{{ option.label }}</span>
     <span class="grid size-12 place-items-center rounded-pg bg-pg-yellow text-2xl font-black text-pg-ink" aria-hidden="true">
@@ -31,6 +30,8 @@
 </template>
 
 <script setup>
+import CircleCheckmarkIcon from './icons/CircleCheckmarkIcon.vue'
+
 const props = defineProps({
   option: {
     type: Object,

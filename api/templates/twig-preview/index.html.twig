@@ -4,31 +4,36 @@
 
 {% block body %}
     <main class="twig-page" aria-labelledby="page-title">
-        <section class="twig-page__intro">
-            <p class="section-eyebrow">Twig preview</p>
-            <h1 id="page-title">Casino bonus cards</h1>
-            <p>
-                A server-rendered preview of every casino bonus from the assessment catalog.
-                This page uses Twig templates only and mirrors the finder card visual spec.
-            </p>
-        </section>
+        <header class="twig-page__header">
+            <img class="twig-page__logo" src="/images/promoguy/promoguy-text-logo.svg" alt="PromoGuy">
+        </header>
+        <div class="promo-guy-grid-container">
+            <section class="twig-page__intro">
+                <p class="section-eyebrow">Twig preview</p>
+                <h1 id="page-title">Casino bonus cards</h1>
+                <p>
+                    A server-rendered preview of every casino bonus from the assessment catalog.
+                    This page uses Twig templates only and mirrors the finder card visual spec.
+                </p>
+            </section>
 
-        {% if casinos is empty %}
-            <section class="state-message" role="status">
-                <p class="state-message__eyebrow">Empty data</p>
-                <h2>No casino bonuses are available</h2>
-                <p>The assessment catalog did not provide any casinos to render.</p>
-            </section>
-        {% else %}
-            <section class="bonus-card-grid" aria-label="Casino bonus cards">
-                {% for casino in casinos %}
-                    {% include 'twig-preview/components/_casino_bonus_card.html.twig' with {
-                        casino: casino,
-                        rank: loop.index,
-                        featured: loop.first
-                    } only %}
-                {% endfor %}
-            </section>
-        {% endif %}
+            {% if casinos is empty %}
+                <section class="state-message" role="status">
+                    <p class="state-message__eyebrow">Empty data</p>
+                    <h2>No casino bonuses are available</h2>
+                    <p>The assessment catalog did not provide any casinos to render.</p>
+                </section>
+            {% else %}
+                <section class="bonus-card-grid" aria-label="Casino bonus cards">
+                    {% for casino in casinos %}
+                        {% include 'twig-preview/components/_casino_bonus_card.html.twig' with {
+                            casino: casino,
+                            rank: loop.index,
+                            featured: loop.first
+                        } only %}
+                    {% endfor %}
+                </section>
+            {% endif %}
+        </div>
     </main>
 {% endblock %}

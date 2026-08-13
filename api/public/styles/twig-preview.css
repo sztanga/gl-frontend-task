@@ -15,13 +15,13 @@
 }
 
 :root {
-    --color-ink: #11131a;
-    --color-muted: #687180;
-    --color-border: #d9e1e7;
-    --color-yellow: #ffc629;
-    --color-yellow-dark: #d79a16;
-    --shadow-panel: 0 16px 44px rgb(23 31 44 / 10%);
-    --radius: 8px;
+    --color-ink: var(--pg-color-ink);
+    --color-muted: var(--pg-color-muted);
+    --color-border: var(--pg-color-border);
+    --color-yellow: var(--pg-color-yellow);
+    --color-yellow-dark: var(--pg-color-yellow-dark);
+    --shadow-panel: var(--pg-shadow-panel);
+    --radius: var(--pg-radius-md);
     font-family: "Poppins", Arial, sans-serif;
     font-synthesis: weight;
     text-rendering: optimizeLegibility;
@@ -37,7 +37,7 @@ body {
     min-height: 100%;
     margin: 0;
     color: var(--color-ink);
-    background: #f7f7f7;
+    background: var(--pg-color-page);
 }
 
 body {
@@ -53,7 +53,7 @@ h3 {
 }
 
 a:focus-visible {
-    outline: 3px solid rgb(255 198 41 / 70%);
+    outline: 3px solid color-mix(in srgb, var(--color-yellow) 70%, transparent);
     outline-offset: 3px;
 }
 
@@ -63,10 +63,26 @@ a:focus-visible {
 }
 
 .twig-page {
-    width: min(1170px, calc(100% - 32px));
+    width: 100%;
     min-height: 100svh;
-    margin: 0 auto;
-    padding: clamp(28px, 5vw, 58px) 0;
+}
+
+.promo-guy-grid-container {
+    padding: 0 15px 100px;
+}
+
+.twig-page__header {
+    display: grid;
+    margin-bottom: 64px;
+    padding: clamp(18px, 3vw, 28px);
+    background: var(--color-ink);
+    place-items: center;
+}
+
+.twig-page__logo {
+    display: block;
+    width: clamp(96px, 18vw, 150px);
+    height: auto;
 }
 
 .twig-page__intro {
@@ -85,7 +101,7 @@ a:focus-visible {
 .twig-page__intro h1 {
     max-width: 780px;
     margin: 0;
-    color: #10131a;
+    color: var(--color-ink);
     font-size: clamp(46px, 7vw, 82px);
     line-height: 0.9;
 }
@@ -102,6 +118,7 @@ a:focus-visible {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 16px;
+    justify-items: center;
 }
 
 .state-message {
@@ -110,7 +127,7 @@ a:focus-visible {
     padding: clamp(26px, 5vw, 56px);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background: #ffffff;
+    background: var(--pg-color-panel);
     box-shadow: var(--shadow-panel);
     text-align: center;
     place-items: center;

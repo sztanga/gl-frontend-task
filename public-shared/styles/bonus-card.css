@@ -25,26 +25,24 @@
     gap: 12px;
     overflow: hidden;
     padding: 12px;
-    border: 2px solid #E2E6E9;
+    border: 2px solid var(--pg-color-card-border);
     border-radius: 16px;
-    background: #ffffff;
-    box-shadow: 0 8px 24px rgb(28 34 45 / 6%);
+    background: var(--pg-color-panel);
+    box-shadow: var(--pg-shadow-bonus-card);
     font-family: "Inter", Arial, sans-serif;
 }
 
 .bonus-card--featured {
-    border-color: #fcc624;
-    box-shadow:
-        0 14px 136px rgb(252 198 36 / 24%),
-        0 4px 14px rgb(252 198 36 / 18%);
+    border-color: var(--pg-color-gold);
+    box-shadow: var(--pg-shadow-bonus-featured);
 }
 
 .bonus-card--featured .bonus-card__cta:hover {
-    background: #d99d00;
+    background: var(--pg-color-gold-hover);
 }
 
 .bonus-card--featured .bonus-card__cta {
-    background: #ffbf00;
+    background: var(--pg-color-gold);
 }
 
 .bonus-card__brand {
@@ -54,8 +52,8 @@
     min-height: 116px;
     padding: 26px 18px 18px;
     border-radius: 4px;
-    color: #11131a;
-    background: rgba(226, 230, 233, 0.4);
+    color: var(--pg-color-ink);
+    background: var(--pg-color-soft-panel-tint);
 }
 
 .bonus-card__badge {
@@ -64,8 +62,8 @@
     left: 3px;
     padding: 4px 8px;
     border-radius: 6px;
-    color: #ffffff;
-    background: rgb(0 0 0 / 32%);
+    color: var(--pg-color-panel);
+    background: color-mix(in srgb, var(--pg-color-ink) 32%, transparent);
     font-size: 11px;
     font-weight: 700;
 }
@@ -91,13 +89,13 @@
     min-height: 70px;
     padding: 10px 8px;
     border-radius: 4px;
-    background: rgba(243, 245, 246, 1);
+    background: var(--pg-color-soft-panel);
     place-items: center;
     text-align: center;
 }
 
 .bonus-card__stat-label {
-    color: #687180;
+    color: var(--pg-color-muted);
     font-size: 10px;
     line-height: 1.2;
 }
@@ -115,14 +113,14 @@
     display: grid;
     padding: 20px 16px;
     border-radius: 8px;
-    background: rgba(226, 230, 233, 0.4);
+    background: var(--pg-color-soft-panel-tint);
     align-content: center;
     text-align: center;
 }
 
 .bonus-card__description {
     margin: 0;
-    color: #687180;
+    color: var(--pg-color-muted);
     font-size: 10px;
     line-height: 1.35;
 }
@@ -138,7 +136,7 @@
 
 .bonus-card__terms {
     margin: 0;
-    color: #687180;
+    color: var(--pg-color-muted);
     font-size: 10px;
     font-style: italic;
     line-height: 1.35;
@@ -150,8 +148,8 @@
     min-height: 56px;
     max-height: 56px;
     border-radius: 5px;
-    color: #ffffff;
-    background: #0FC47F;
+    color: var(--pg-color-panel);
+    background: var(--pg-color-bonus-cta);
     font-size: 16px;
     font-weight: 700;
     place-items: center;
@@ -159,7 +157,7 @@
 }
 
 .bonus-card__cta:hover {
-    background: #12b574;
+    background: var(--pg-color-bonus-cta-hover);
 }
 
 @media (max-width: 760px) {

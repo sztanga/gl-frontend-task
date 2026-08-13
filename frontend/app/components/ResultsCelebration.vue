@@ -62,11 +62,11 @@ const stars = edgeStars.map((star, index) => ({
   position: absolute;
   top: var(--star-origin-y);
   left: var(--star-origin-x);
-  color: var(--color-pg-yellow);
+  color: var(--pg-color-yellow);
   font-size: var(--star-size);
   line-height: 1;
   opacity: 0;
-  text-shadow: 0 4px 14px rgb(252 198 36 / 32%);
+  text-shadow: var(--pg-shadow-gold-star);
   transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(0.2);
   animation: results-star-burst var(--star-duration) cubic-bezier(0.16, 1, 0.3, 1) var(--star-delay) both;
 }
