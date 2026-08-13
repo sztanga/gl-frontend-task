@@ -1,11 +1,15 @@
 <template>
   <button
-    class="relative flex min-h-44 cursor-pointer flex-col items-start justify-between rounded-pg border border-pg-panel/15 bg-pg-panel/10 p-5 text-left text-pg-panel shadow-option transition hover:-translate-y-px hover:border-pg-yellow/70"
+    class="relative flex min-h-18 cursor-pointer items-center gap-3.5 rounded-pg border border-pg-panel/15 bg-pg-panel/10 p-3.5 text-left text-pg-panel shadow-option transition hover:-translate-y-px hover:border-pg-yellow/70 @2xl/answers:min-h-44 @2xl/answers:flex-col @2xl/answers:items-start @2xl/answers:justify-between @2xl/answers:gap-5 @2xl/answers:p-5"
     :class="{ 'border-pg-yellow bg-pg-yellow/15 shadow-option-selected': selected }"
     type="button"
     :aria-pressed="selected"
     @click="$emit('select', option.id)"
   >
+    <span class="grid size-10 shrink-0 place-items-center rounded-pg bg-pg-yellow text-xl font-black text-pg-ink @2xl/answers:size-12 @2xl/answers:text-2xl" aria-hidden="true">
+      {{ optionIndex + 1 }}
+    </span>
+    <span class="min-w-0 flex-1 text-base font-black leading-tight @max-sm/answers:text-sm @2xl/answers:order-first @2xl/answers:flex-none @2xl/answers:pr-8 @2xl/answers:text-lg">{{ option.label }}</span>
     <Transition
       enter-active-class="animate-option-check"
       enter-from-class="opacity-0"
@@ -17,15 +21,11 @@
     >
       <CircleCheckmarkIcon
         v-if="selected"
-        class="absolute right-3 top-3 size-7 text-pg-green"
+        class="size-7 shrink-0 text-pg-green @2xl/answers:absolute @2xl/answers:right-3 @2xl/answers:top-3"
         fill="currentColor"
         aria-hidden="true"
       />
     </Transition>
-    <span class="pr-8 text-lg font-black leading-tight">{{ option.label }}</span>
-    <span class="grid size-12 place-items-center rounded-pg bg-pg-yellow text-2xl font-black text-pg-ink" aria-hidden="true">
-      {{ optionIndex + 1 }}
-    </span>
   </button>
 </template>
 

@@ -11,7 +11,7 @@
         <h2
           :id="`question-${question.id}`"
           :key="`copy-${question.id}`"
-          class="animate-question-copy font-heading m-0 max-w-3xl text-5xl leading-none text-pg-panel @3xl:text-6xl"
+          class="animate-question-copy font-heading m-0 max-w-3xl text-4xl leading-none text-pg-panel @md:text-5xl @3xl:text-6xl"
           :class="{ 'casino-finder__title-transition': enableSharedTransitions }"
         >
           {{ question.title }}
@@ -20,7 +20,7 @@
 
       <div
         :key="`answers-${question.id}`"
-        class="mt-8 grid grid-cols-1 gap-4 animate-question-answers"
+        class="@container/answers mt-8 grid grid-cols-1 gap-4 animate-question-answers"
         :class="answerGridClass"
         role="group"
         :aria-labelledby="`question-${question.id}`"

@@ -4,8 +4,8 @@
     aria-labelledby="results-title"
   >
     <div class="grid justify-items-center gap-5 pb-8 text-center">
-      <div class="flex max-w-2xl flex-col items-center gap-5">
-        <div>
+      <div class="flex min-w-0 max-w-2xl flex-col items-center gap-5">
+        <div class="min-w-0 max-w-full">
           <img
             class="mx-auto mb-4 h-auto w-28"
             :class="{ 'casino-finder__logo-transition': enableSharedTransitions }"
@@ -15,14 +15,24 @@
           <p class="mb-2 text-xs font-black uppercase tracking-wide text-pg-yellow-dark">
             Your result
           </p>
-          <h2
-            id="results-title"
-            class="font-heading m-0 text-5xl leading-none @3xl:text-6xl"
-            :class="{ 'casino-finder__title-transition': enableSharedTransitions }"
-          >
-            {{ bestMatch ? '🌟 Your best casino match 🌟' : 'No casino match found' }}
-          </h2>
-          <p class="mt-2.5 leading-normal text-pg-muted">
+          <div class="relative mx-auto grid max-w-full justify-items-center gap-1 @md:block @md:px-16">
+            <div
+              v-if="bestMatch"
+              class="flex justify-center gap-3 text-3xl leading-none @md:contents @md:text-5xl"
+              aria-hidden="true"
+            >
+              <span class="@md:absolute @md:left-0 @md:top-1/2 @md:-translate-y-1/2">🌟</span>
+              <span class="@md:absolute @md:right-0 @md:top-1/2 @md:-translate-y-1/2">🌟</span>
+            </div>
+            <h2
+              id="results-title"
+              class="font-heading m-0 max-w-full text-4xl leading-none @md:text-5xl @3xl:text-6xl"
+              :class="{ 'casino-finder__title-transition': enableSharedTransitions }"
+            >
+              {{ bestMatch ? 'Your best casino match' : 'No casino match found' }}
+            </h2>
+          </div>
+          <p class="mx-auto mt-2.5 max-w-full leading-normal text-pg-muted">
             {{ bestMatch
               ? 'Your answers changed the ranking below. Start over any time to compare another path.'
               : 'Try a different answer combination to find a closer match from the available bonuses.' }}
@@ -41,8 +51,8 @@
       />
 
       <template v-else>
-        <div class="flex justify-center w-full">
-          <div class="relative">
+        <div class="bonus-card-container flex justify-center w-full">
+          <div class="relative max-md:contents">
             <ResultsCelebration />
             <CasinoBonusCard
               :casino="bestMatch.casino"
@@ -64,13 +74,13 @@
 
         <div v-if="alternatives.length > 0" class="grid w-full justify-items-center gap-3.5 mt-4">
           <hr class="my-3 w-full max-w-2xl border-0 border-t border-pg-border">
-          <h3 class="font-heading mt-2.5 text-4xl leading-none">
+          <h3 class="font-heading mt-2.5 text-3xl leading-none @md:text-4xl">
             Other close matches
           </h3>
           <p class="m-0 max-w-xl text-sm leading-normal text-pg-muted">
             These casinos also match part of your answer profile and may be worth comparing.
           </p>
-          <div class="flex flex-wrap justify-center gap-4">
+          <div class="bonus-card-container flex w-full flex-wrap justify-center gap-4">
             <CasinoBonusCard
               v-for="(recommendation, index) in alternatives"
               :key="recommendation.casino.id"

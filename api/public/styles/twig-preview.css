@@ -33,7 +33,7 @@
 
 html,
 body {
-    min-width: 320px;
+    min-width: 300px;
     min-height: 100%;
     margin: 0;
     color: var(--color-ink);
@@ -115,6 +115,7 @@ a:focus-visible {
 }
 
 .bonus-card-grid {
+    container-type: inline-size;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 16px;

@@ -36,6 +36,7 @@
   --color-pg-warning-border: var(--pg-color-warning-border);
   --color-pg-secondary: var(--pg-color-secondary);
   --color-pg-secondary-hover: var(--pg-color-secondary-hover);
+  --color-pg-step-disabled: var(--pg-color-step-disabled);
   --color-pg-hero-field-fade: var(--pg-color-hero-field-fade);
   --color-pg-hero-mobile-start: var(--pg-color-hero-mobile-start);
   --color-pg-hero-mobile-mid: var(--pg-color-hero-mobile-mid);
@@ -64,7 +65,7 @@
 
 html,
 body {
-  min-width: 320px;
+  min-width: 300px;
   min-height: 100%;
   margin: 0;
   color: var(--color-pg-ink);
@@ -210,14 +211,6 @@ a:focus-visible {
   100% {
     opacity: 1;
     transform: translateX(0);
-  }
-}
-
-@media (max-width: 760px) {
-  .casino-finder__hero {
-    background:
-      linear-gradient(180deg, var(--color-pg-hero-mobile-start) 0%, var(--color-pg-hero-mobile-mid) 54%, var(--color-pg-hero-mobile-end) 100%),
-      url("/images/promoguy/hero-stadium-background.webp") center / cover no-repeat;
   }
 }
 

@@ -97,4 +97,10 @@ const stars = edgeStars.map((star, index) => ({
     display: none;
   }
 }
+
+@media (max-width: 767px) {
+  .results-celebration {
+    display: none;
+  }
+}
 </style>

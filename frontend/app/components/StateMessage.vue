@@ -8,7 +8,7 @@
       <p class="mb-2 text-xs font-black uppercase text-pg-yellow-dark">
         {{ eyebrow }}
       </p>
-      <h2 class="font-heading m-0 max-w-2xl text-5xl leading-none @3xl:text-6xl">
+      <h2 class="font-heading m-0 max-w-2xl text-4xl leading-none @md:text-5xl @3xl:text-6xl">
         {{ title }}
       </h2>
       <p class="mx-auto mt-3 max-w-xl leading-relaxed text-pg-muted">

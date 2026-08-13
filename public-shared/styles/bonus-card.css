@@ -18,10 +18,9 @@
     container-type: inline-size;
     box-sizing: border-box;
     display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto auto auto auto;
     width: 280px;
     max-width: 100%;
-    height: 100%;
     gap: 12px;
     overflow: hidden;
     padding: 12px;
@@ -30,6 +29,21 @@
     background: var(--pg-color-panel);
     box-shadow: var(--pg-shadow-bonus-card);
     font-family: "Inter", Arial, sans-serif;
+}
+
+.bonus-card-container {
+    container-type: inline-size;
+}
+
+@container (max-width: 299px) {
+    .bonus-card {
+        width: 100%;
+    }
+}
+
+.bonus-card--fill {
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    height: 100%;
 }
 
 .bonus-card--featured {
@@ -158,10 +172,4 @@
 
 .bonus-card__cta:hover {
     background: var(--pg-color-bonus-cta-hover);
-}
-
-@media (max-width: 760px) {
-    .bonus-card__stats {
-        grid-template-columns: 1fr;
-    }
 }

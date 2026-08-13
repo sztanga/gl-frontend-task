@@ -1,5 +1,5 @@
 <template>
-  <div class="mt-5 flex flex-col justify-between gap-4 @2xl:flex-row">
+  <div class="mt-5 flex flex-col justify-between gap-4 @md:flex-row">
     <Transition
       enter-active-class="transition duration-300 ease-out"
       enter-from-class="opacity-0 -translate-x-4"
