@@ -2,15 +2,19 @@ FROM node:22-alpine
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
+ENV NUXT_SHARED_PUBLIC_DIR="/app/public"
 
 RUN corepack enable
 
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml ./
+COPY frontend/package.json frontend/pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile --store-dir /pnpm/store
 
-COPY . .
+COPY frontend/. .
+COPY public-shared/fonts ./public/fonts
+COPY public-shared/images ./public/images
+COPY public-shared/styles ./public/styles
 
 EXPOSE 3000
 

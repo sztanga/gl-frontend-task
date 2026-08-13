@@ -1,40 +1,59 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Lato";
+  font-family: "Poppins";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/lato/lato-400.woff2") format("woff2");
+  src: url("/fonts/promoguy/poppins-v15-latin-regular.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Lato";
+  font-family: "Teko";
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
   font-display: swap;
-  src: url("/fonts/lato/lato-700.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Lato";
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url("/fonts/lato/lato-900.woff2") format("woff2");
+  src: url("/fonts/promoguy/teko-v14-latin-600.woff2") format("woff2");
 }
 
 @theme {
-  --font-sans: "Lato", sans-serif;
+  --font-sans: "Poppins", Arial, sans-serif;
+  --font-heading: "Teko", Impact, sans-serif;
+
+  --container-promo-guy-grid: 1200px;
+
+  --color-pg-ink: #11131a;
+  --color-pg-muted: #687180;
+  --color-pg-border: #d9e1e7;
+  --color-pg-panel: #ffffff;
+  --color-pg-page: #f7f7f7;
+  --color-pg-yellow: #ffc629;
+  --color-pg-yellow-hover: #f3b90d;
+  --color-pg-yellow-dark: #d79a16;
+  --color-pg-green: #17c783;
+  --color-pg-error-border: #f0c9c4;
+  --color-pg-warning-border: #f1d894;
+  --color-pg-secondary: #e7edf1;
+  --color-pg-secondary-hover: #dbe4eb;
+  --color-pg-hero-field-fade: rgb(21 22 12 / 70%);
+  --color-pg-hero-mobile-start: rgb(18 16 9 / 94%);
+  --color-pg-hero-mobile-mid: rgb(18 16 9 / 82%);
+  --color-pg-hero-mobile-end: rgb(18 16 9 / 52%);
+
+  --shadow-panel: 0 16px 44px rgb(23 31 44 / 10%);
+  --shadow-option: 0 8px 22px rgb(28 34 45 / 6%);
+  --shadow-option-selected: 0 10px 28px rgb(255 198 41 / 18%);
+
+  --radius-pg: 8px;
+
+  --animate-option-check: option-check 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-question-copy: question-copy 600ms ease-out both;
+  --animate-question-answers: question-answers 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 :root {
-  --ink: #0b0909;
-  --ivory: #f4ecdc;
-  --muted: #c9beaa;
-  --brass: #e0bd73;
-  font-family: "Lato", sans-serif;
-  font-synthesis: none;
+  font-family: var(--font-sans);
+  font-synthesis: weight;
   text-rendering: optimizeLegibility;
 }
 
@@ -47,128 +66,118 @@ body {
   min-width: 320px;
   min-height: 100%;
   margin: 0;
-  background: var(--ink);
+  color: var(--color-pg-ink);
+  background: var(--color-pg-panel);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-pg-yellow) 70%, transparent);
+  outline-offset: 3px;
 }
 
 ::selection {
-  color: var(--ink);
-  background: var(--brass);
+  color: var(--color-pg-ink);
+  background: var(--color-pg-yellow);
 }
 
-.page {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  min-height: 100svh;
-  overflow: hidden;
-  padding: clamp(1.25rem, 5vw, 5rem);
-  color: var(--ivory);
-  background:
-    radial-gradient(circle at 78% 50%, rgb(224 189 115 / 10%), transparent 24rem),
-    linear-gradient(135deg, #0b0909 0%, #160a0d 64%, #350e17 100%);
-  place-items: center start;
+.casino-finder__hero {
+  background: url("/images/promoguy/hero-stadium-background.webp") center / cover no-repeat;
 }
 
-.page::before {
+.casino-finder__hero::after {
   position: absolute;
+  inset: auto 0 0;
   z-index: -1;
-  top: 50%;
-  right: -13rem;
-  width: min(64vw, 56rem);
-  aspect-ratio: 1;
-  border: 1px solid rgb(224 189 115 / 22%);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 clamp(3rem, 7vw, 7rem) rgb(224 189 115 / 4%),
-    0 0 0 clamp(7rem, 14vw, 14rem) rgb(224 189 115 / 2%);
+  height: 42%;
+  background: linear-gradient(180deg, transparent, var(--color-pg-hero-field-fade));
   content: "";
-  animation: ambient-ring 12s ease-in-out infinite alternate;
 }
 
-.page::after {
-  position: absolute;
-  bottom: clamp(1.5rem, 4vw, 3rem);
-  left: clamp(1.25rem, 5vw, 5rem);
-  width: 4rem;
-  height: 1px;
-  background: var(--brass);
-  content: "";
-  opacity: 0.7;
+.casino-finder__logo-transition {
+  view-transition-name: casino-finder-logo;
 }
 
-.page-content {
-  position: relative;
-  z-index: 1;
-  width: min(64rem, 100%);
+.casino-finder__title-transition {
+  view-transition-name: casino-finder-title;
 }
 
-.page-content h1 {
-  margin: 0;
-  font-size: clamp(4rem, 9.8vw, 10rem);
-  font-weight: 900;
-  letter-spacing: -0.07em;
-  line-height: 0.82;
-  opacity: 0;
-  transform: translateY(1.5rem);
-  animation: reveal 750ms 80ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+::view-transition-group(root),
+::view-transition-group(casino-finder-logo),
+::view-transition-group(casino-finder-title),
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(casino-finder-logo),
+::view-transition-new(casino-finder-logo),
+::view-transition-old(casino-finder-title),
+::view-transition-new(casino-finder-title) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.page-content h1 span {
-  display: block;
-  color: var(--brass);
+::view-transition-old(casino-finder-title),
+::view-transition-new(casino-finder-title) {
+  height: 100%;
+  object-fit: contain;
 }
 
-.page-content p {
-  max-width: 31rem;
-  margin: 2rem 0 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-  line-height: 1.65;
-  opacity: 0;
-  transform: translateY(1.25rem);
-  animation: reveal 750ms 230ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+@keyframes option-check {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-12deg);
+  }
 
-.page-content code {
-  color: var(--ivory);
-  font: inherit;
-  font-weight: 700;
-}
-
-@keyframes reveal {
-  to {
+  58% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1.12) rotate(3deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
   }
 }
 
-@keyframes ambient-ring {
-  from {
-    transform: translateY(-50%) scale(0.96);
+@keyframes question-copy {
+  0% {
+    opacity: 0;
   }
 
-  to {
-    transform: translateY(-50%) scale(1.03);
+  100% {
+    opacity: 1;
   }
 }
 
-@media (max-width: 600px) {
-  .page {
-    align-items: center;
+@keyframes question-answers {
+  0% {
+    opacity: 0;
+    transform: translateX(1.25rem);
   }
 
-  .page::before {
-    right: -14rem;
-    width: 30rem;
+  100% {
+    opacity: 1;
+    transform: translateX(0);
   }
+}
 
-  .page-content h1 {
-    font-size: clamp(3.5rem, 17vw, 5.5rem);
-  }
-
-  .page-content p {
-    max-width: 20rem;
-    margin-top: 1.5rem;
+@media (max-width: 760px) {
+  .casino-finder__hero {
+    background:
+      linear-gradient(180deg, var(--color-pg-hero-mobile-start) 0%, var(--color-pg-hero-mobile-mid) 54%, var(--color-pg-hero-mobile-end) 100%),
+      url("/images/promoguy/hero-stadium-background.webp") center / cover no-repeat;
   }
 }
 
@@ -178,5 +187,7 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

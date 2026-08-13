@@ -1,0 +1,191 @@
+.bonus-card {
+    overflow: hidden;
+    border: 1px solid #d9e1e7;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgb(28 34 45 / 6%);
+}
+
+.bonus-card--featured {
+    border-color: #9ee4c8;
+    box-shadow: 0 12px 34px rgb(23 199 131 / 12%);
+}
+
+.bonus-card__brand {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: center;
+    min-height: 116px;
+    margin: 12px;
+    padding: 26px 18px 18px;
+    border-radius: 8px;
+    color: #ffffff;
+    background: #153f36;
+}
+
+.bonus-card--tone-0 .bonus-card__brand {
+    background: #153f36;
+}
+
+.bonus-card--tone-1 .bonus-card__brand {
+    background: #e9158f;
+}
+
+.bonus-card--tone-2 .bonus-card__brand {
+    background: #29337e;
+}
+
+.bonus-card--tone-3 .bonus-card__brand {
+    background: #1d6f78;
+}
+
+.bonus-card__badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: #ffffff;
+    background: rgb(0 0 0 / 32%);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.bonus-card__logo {
+    display: grid;
+    width: 62px;
+    height: 62px;
+    border-radius: 8px;
+    background: rgb(255 255 255 / 16%);
+    font-size: 25px;
+    font-weight: 900;
+    place-items: center;
+}
+
+.bonus-card__kicker {
+    margin: 0 0 5px;
+    color: rgb(255 255 255 / 76%);
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.bonus-card__title {
+    margin: 0;
+    font-family: "Teko", Impact, sans-serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 0.88;
+    letter-spacing: 0;
+}
+
+.bonus-card__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 0 12px 12px;
+}
+
+.bonus-card__stat {
+    display: grid;
+    min-height: 70px;
+    padding: 10px 8px;
+    border-radius: 8px;
+    background: #f2f4f6;
+    place-items: center;
+    text-align: center;
+}
+
+.bonus-card__stat-label {
+    color: #687180;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.bonus-card__stat-value {
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.bonus-card__summary {
+    min-height: 136px;
+    margin: 0 12px 12px;
+    padding: 20px 16px;
+    border-radius: 8px;
+    background: #f2f4f6;
+    text-align: center;
+}
+
+.bonus-card__description {
+    margin: 0;
+    color: #687180;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.bonus-card__bonus-title {
+    display: block;
+    margin-top: 12px;
+    font-family: "Teko", Impact, sans-serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: 0;
+}
+
+.bonus-card__terms {
+    min-height: 78px;
+    margin: 0 12px 12px;
+    padding: 12px 14px;
+    border: 2px dashed #d79a16;
+    border-radius: 8px;
+    color: #9d6d10;
+    background: #fff8df;
+}
+
+.bonus-card__terms-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.bonus-card__terms-text {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.bonus-card__cta {
+    display: grid;
+    min-height: 56px;
+    margin: 0 12px 14px;
+    border-radius: 8px;
+    color: #ffffff;
+    background: #17c783;
+    font-size: 18px;
+    font-weight: 900;
+    place-items: center;
+    text-decoration: none;
+}
+
+.bonus-card__cta:hover {
+    background: #12b574;
+}
+
+@media (max-width: 760px) {
+    .bonus-card__brand {
+        grid-template-columns: 1fr;
+        justify-items: start;
+    }
+
+    .bonus-card__stats {
+        grid-template-columns: 1fr;
+    }
+}
