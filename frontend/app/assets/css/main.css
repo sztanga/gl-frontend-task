@@ -96,6 +96,7 @@ a:focus-visible {
 
 .base-modal__backdrop {
   padding: 20px;
+  backdrop-filter: blur(8px);
 }
 
 .base-modal__dialog {
@@ -126,6 +127,7 @@ a:focus-visible {
 
 .casino-finder__results-modal {
   position: relative;
+  max-width: min(960px, calc(100vw - 40px));
 }
 
 .casino-finder__results-modal-body {

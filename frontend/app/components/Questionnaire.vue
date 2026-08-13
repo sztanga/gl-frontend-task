@@ -7,7 +7,8 @@
       <aside class="grid gap-8 border-b border-pg-panel/15 bg-pg-ink/30 p-7 text-pg-panel @4xl:border-b-0 @4xl:border-r @4xl:p-8">
         <div>
           <img
-            class="casino-finder__logo-transition h-auto w-24"
+            class="h-auto w-24"
+            :class="{ 'casino-finder__logo-transition': enableSharedTransitions }"
             src="/images/promoguy/promoguy-logo.svg"
             alt="PromoGuy"
           >
@@ -48,6 +49,7 @@
           :current-index="currentIndex"
           :total-questions="questions.length"
           :show-validation="showValidation"
+          :enable-shared-transitions="enableSharedTransitions"
           @select="emit('select', currentQuestion.id, $event)"
           @selection-animation-end="forwardSelectionAnimationEnd"
         />
@@ -84,6 +86,10 @@ const props = defineProps({
   pendingAnimatedAnswer: {
     type: Object,
     default: null,
+  },
+  enableSharedTransitions: {
+    type: Boolean,
+    default: true,
   },
 })
 

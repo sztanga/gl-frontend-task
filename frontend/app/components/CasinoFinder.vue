@@ -2,7 +2,7 @@
   <section class="grid gap-5" aria-label="Casino finder">
     <header
       v-if="viewState === 'intro'"
-      class="casino-finder__hero relative isolate min-h-96 overflow-hidden text-pg-panel max-md:min-h-192"
+      class="casino-finder__hero relative isolate min-h-96 overflow-hidden rounded-pg text-pg-panel max-md:min-h-192"
       >
       <img
         class="casino-finder__logo-transition absolute right-6 top-6 z-30 h-auto w-28 md:right-9 md:top-9 md:w-32"
@@ -38,6 +38,7 @@
       :answers="answers"
       :show-validation="showValidation"
       :pending-animated-answer="pendingAnimatedAnswer"
+      :enable-shared-transitions="!isResultsModalOpen"
       @select="selectAnswer"
       @selection-animation-end="completeSelectionAnimation"
       @back="goBack"
@@ -48,6 +49,7 @@
     <BaseModal
       :open="isResultsModalOpen"
       aria-label="Casino finder results"
+      close-on-backdrop
       panel-class="casino-finder__results-modal"
       @close="isResultsModalOpen = false"
     >
@@ -63,6 +65,7 @@
           :best-match="recommendationResult.bestMatch"
           :alternatives="recommendationResult.alternatives"
           :total-answers="selectedAnswerIds.length"
+          enable-shared-transitions
           @restart="restart"
         />
       </div>
@@ -96,16 +99,9 @@ const selectedAnswerIds = computed(() => getSelectedAnswerIds(answers))
 const recommendationResult = computed(() => getRecommendationResult(props.casinos, selectedAnswerIds.value))
 
 function startFinder() {
-  const updateView = () => {
+  runSharedViewTransition(() => {
     viewState.value = 'questions'
-  }
-
-  if (document.startViewTransition) {
-    document.startViewTransition(updateView)
-    return
-  }
-
-  updateView()
+  })
 }
 
 function selectAnswer(questionId, optionId) {
@@ -152,11 +148,13 @@ function goNext() {
     return
   }
 
-  showResultsModal()
+  openResultsModal()
 }
 
-function showResultsModal() {
-  isResultsModalOpen.value = true
+function openResultsModal() {
+  runSharedViewTransition(() => {
+    isResultsModalOpen.value = true
+  })
 }
 
 function completeSelectionAnimation(questionId, optionId) {
@@ -180,5 +178,17 @@ function restart() {
   pendingAnimatedAnswer.value = null
   isResultsModalOpen.value = false
   viewState.value = 'intro'
+}
+
+function runSharedViewTransition(updateView) {
+  if (typeof document !== 'undefined' && typeof document.startViewTransition === 'function') {
+    document.startViewTransition(async () => {
+      updateView()
+      await nextTick()
+    })
+    return
+  }
+
+  updateView()
 }
 </script>
