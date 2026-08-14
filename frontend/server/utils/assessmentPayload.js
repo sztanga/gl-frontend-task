@@ -21,7 +21,15 @@ function isCasino(value) {
   return isObject(value)
     && typeof value.id === 'string'
     && typeof value.name === 'string'
+    && typeof value.description === 'string'
+    && Array.isArray(value.features)
+    && value.features.length > 0
+    && value.features.every(feature => typeof feature === 'string')
     && isObject(value.bonus)
+    && typeof value.bonus.title === 'string'
+    && typeof value.bonus.terms === 'string'
+    && typeof value.bonus.ctaLabel === 'string'
+    && typeof value.bonus.ctaUrl === 'string'
     && Array.isArray(value.matchingAnswers)
     && value.matchingAnswers.every(answer => typeof answer === 'string')
 }

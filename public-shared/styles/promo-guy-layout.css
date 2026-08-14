@@ -1,0 +1,5 @@
+.promo-guy-grid-container {
+    width: 100%;
+    max-width: var(--pg-grid-width);
+    margin-inline: auto;
+}

@@ -1,0 +1,170 @@
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter/inter-variable.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/inter/inter-italic-variable.woff2") format("woff2");
+}
+
+.bonus-card {
+    container-type: inline-size;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto auto auto auto auto;
+    width: 280px;
+    max-width: 100%;
+    gap: 12px;
+    overflow: hidden;
+    padding: 12px;
+    border: 2px solid var(--pg-color-card-border);
+    border-radius: 16px;
+    background: var(--pg-color-panel);
+    box-shadow: var(--pg-shadow-bonus-card);
+    font-family: "Inter", Arial, sans-serif;
+}
+
+.bonus-card-container {
+    container-type: inline-size;
+}
+
+@container (max-width: 299px) {
+    .bonus-card {
+        width: 100%;
+    }
+}
+
+.bonus-card--featured {
+    border-color: var(--pg-color-gold);
+    box-shadow: var(--pg-shadow-bonus-featured);
+}
+
+.bonus-card--featured .bonus-card__cta:hover {
+    background: var(--pg-color-gold-hover);
+}
+
+.bonus-card--featured .bonus-card__cta {
+    background: var(--pg-color-gold);
+}
+
+.bonus-card__brand {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 116px;
+    padding: 26px 18px 18px;
+    border-radius: 4px;
+    color: var(--pg-color-ink);
+    background: var(--pg-color-soft-panel-tint);
+}
+
+.bonus-card__badge {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--pg-color-panel);
+    background: color-mix(in srgb, var(--pg-color-ink) 32%, transparent);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.bonus-card__title {
+    margin: 0;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: clamp(28px, 11cqi, 36px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-align: center;
+}
+
+.bonus-card__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.bonus-card__stat {
+    display: grid;
+    min-height: 70px;
+    padding: 10px 8px;
+    border-radius: 4px;
+    background: var(--pg-color-soft-panel);
+    place-items: center;
+    text-align: center;
+}
+
+.bonus-card__stat-label {
+    color: var(--pg-color-muted);
+    font-size: 10px;
+    line-height: 1.2;
+}
+
+.bonus-card__stat-value {
+    display: block;
+    margin-top: 4px;
+    /* Yes, this has to be 14px, but it does not look good, so I decided to go with 10px */
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.bonus-card__summary {
+    display: grid;
+    padding: 20px 16px;
+    border-radius: 8px;
+    background: var(--pg-color-soft-panel-tint);
+    align-content: center;
+    text-align: center;
+}
+
+.bonus-card__description {
+    margin: 0;
+    color: var(--pg-color-muted);
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.bonus-card__bonus-title {
+    display: block;
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.bonus-card__terms {
+    margin: 0;
+    color: var(--pg-color-muted);
+    font-size: 10px;
+    font-style: italic;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.bonus-card__cta {
+    display: grid;
+    min-height: 56px;
+    max-height: 56px;
+    border-radius: 5px;
+    color: var(--pg-color-panel);
+    background: var(--pg-color-bonus-cta);
+    font-size: 16px;
+    font-weight: 700;
+    place-items: center;
+    text-decoration: none;
+}
+
+.bonus-card__cta:hover {
+    background: var(--pg-color-bonus-cta-hover);
+}

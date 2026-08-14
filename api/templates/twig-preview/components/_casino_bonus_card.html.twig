@@ -1,0 +1,27 @@
+<article class="bonus-card{% if featured|default(false) %} bonus-card--featured{% endif %}">
+    <div class="bonus-card__brand">
+        <div>
+            <h2 class="bonus-card__title">{{ casino.name }}</h2>
+        </div>
+    </div>
+
+    <div class="bonus-card__stats" aria-label="{{ casino.name }} features">
+        {% for feature in casino.features %}
+            <div class="bonus-card__stat">
+                <span class="bonus-card__stat-label">Feature {{ loop.index }}</span>
+                <strong class="bonus-card__stat-value">{{ feature }}</strong>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="bonus-card__summary">
+        <p class="bonus-card__description">{{ casino.description }}</p>
+        <strong class="bonus-card__bonus-title">{{ casino.bonus.title }}</strong>
+    </div>
+
+    <p class="bonus-card__terms">{{ casino.bonus.terms }}</p>
+
+    <a class="bonus-card__cta" href="{{ casino.bonus.ctaUrl }}" target="_blank" rel="noreferrer">
+        {{ casino.bonus.ctaLabel }}
+    </a>
+</article>

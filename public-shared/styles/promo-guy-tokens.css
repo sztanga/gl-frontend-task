@@ -1,0 +1,39 @@
+:root {
+    --pg-color-ink: #101010;
+    --pg-color-muted: #687180;
+    --pg-color-border: #d9e1e7;
+    --pg-color-card-border: #e2e6e9;
+    --pg-color-panel: #ffffff;
+    --pg-color-page: #f7f7f7;
+    --pg-color-soft-panel: #f3f5f6;
+    --pg-color-soft-panel-tint: rgb(226 230 233 / 40%);
+
+    --pg-color-yellow: #ffc629;
+    --pg-color-yellow-hover: #f3b90d;
+    --pg-color-yellow-dark: #d79a16;
+    --pg-color-gold: #fcc624;
+    --pg-color-gold-hover: #d99d00;
+
+    --pg-color-green: #17c783;
+    --pg-color-bonus-cta: #0fc47f;
+    --pg-color-bonus-cta-hover: #12b574;
+
+    --pg-color-secondary: #e7edf1;
+    --pg-color-secondary-hover: #dbe4eb;
+    --pg-color-step-disabled: #8f8d87;
+
+    --pg-color-hero-field-fade: rgb(21 22 12 / 70%);
+
+    --pg-shadow-panel: 0 16px 44px rgb(23 31 44 / 10%);
+    --pg-shadow-option: 0 8px 22px rgb(28 34 45 / 6%);
+    --pg-shadow-option-selected: 0 10px 28px rgb(255 198 41 / 18%);
+    --pg-shadow-bonus-card: 0 8px 24px rgb(28 34 45 / 6%);
+    --pg-shadow-bonus-featured:
+        0 14px 136px rgb(252 198 36 / 24%),
+        0 4px 14px rgb(252 198 36 / 18%);
+    --pg-shadow-gold-star: 0 4px 14px rgb(252 198 36 / 32%);
+
+    --pg-radius-md: 8px;
+    --pg-grid-width: 1200px;
+
+}

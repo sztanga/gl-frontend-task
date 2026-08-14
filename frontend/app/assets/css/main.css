@@ -1,40 +1,56 @@
+@import "../../../public/styles/promo-guy-tokens.css";
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Lato";
+  font-family: "Poppins";
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/lato/lato-400.woff2") format("woff2");
+  font-display: block;
+  src: url("/fonts/promoguy/poppins-v15-latin-regular.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Lato";
+  font-family: "Teko";
   font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/lato/lato-700.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Lato";
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url("/fonts/lato/lato-900.woff2") format("woff2");
+  font-weight: 600;
+  font-display: block;
+  src: url("/fonts/promoguy/teko-v14-latin-600.woff2") format("woff2");
 }
 
 @theme {
-  --font-sans: "Lato", sans-serif;
+  --font-sans: "Poppins", Arial, sans-serif;
+  --font-heading: "Teko", Impact, sans-serif;
+
+  --container-promo-guy-grid: var(--pg-grid-width);
+
+  --color-pg-ink: var(--pg-color-ink);
+  --color-pg-muted: var(--pg-color-muted);
+  --color-pg-border: var(--pg-color-border);
+  --color-pg-panel: var(--pg-color-panel);
+  --color-pg-page: var(--pg-color-page);
+  --color-pg-yellow: var(--pg-color-yellow);
+  --color-pg-yellow-hover: var(--pg-color-yellow-hover);
+  --color-pg-yellow-dark: var(--pg-color-yellow-dark);
+  --color-pg-green: var(--pg-color-green);
+  --color-pg-secondary: var(--pg-color-secondary);
+  --color-pg-secondary-hover: var(--pg-color-secondary-hover);
+  --color-pg-step-disabled: var(--pg-color-step-disabled);
+  --color-pg-hero-field-fade: var(--pg-color-hero-field-fade);
+
+  --shadow-panel: var(--pg-shadow-panel);
+  --shadow-option: var(--pg-shadow-option);
+  --shadow-option-selected: var(--pg-shadow-option-selected);
+
+  --radius-pg: var(--pg-radius-md);
+
+  --animate-option-check: option-check 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-question-copy: question-copy 600ms ease-out both;
+  --animate-question-answers: question-answers 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 :root {
-  --ink: #0b0909;
-  --ivory: #f4ecdc;
-  --muted: #c9beaa;
-  --brass: #e0bd73;
-  font-family: "Lato", sans-serif;
-  font-synthesis: none;
+  font-family: var(--font-sans);
+  font-synthesis: weight;
   text-rendering: optimizeLegibility;
 }
 
@@ -44,131 +60,137 @@
 
 html,
 body {
-  min-width: 320px;
+  min-width: 300px;
   min-height: 100%;
   margin: 0;
-  background: var(--ink);
+  color: var(--color-pg-ink);
+  background: var(--color-pg-panel);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-pg-yellow) 70%, transparent);
+  outline-offset: 3px;
 }
 
 ::selection {
-  color: var(--ink);
-  background: var(--brass);
+  color: var(--color-pg-ink);
+  background: var(--color-pg-yellow);
 }
 
-.page {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  min-height: 100svh;
-  overflow: hidden;
-  padding: clamp(1.25rem, 5vw, 5rem);
-  color: var(--ivory);
-  background:
-    radial-gradient(circle at 78% 50%, rgb(224 189 115 / 10%), transparent 24rem),
-    linear-gradient(135deg, #0b0909 0%, #160a0d 64%, #350e17 100%);
-  place-items: center start;
+.promo-guy-hero-shell {
+  background: url("/images/promoguy/hero-stadium-background.webp") center / cover no-repeat;
 }
 
-.page::before {
+.promo-guy-hero-shell::after {
   position: absolute;
+  inset: auto 0 0;
   z-index: -1;
-  top: 50%;
-  right: -13rem;
-  width: min(64vw, 56rem);
-  aspect-ratio: 1;
-  border: 1px solid rgb(224 189 115 / 22%);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 clamp(3rem, 7vw, 7rem) rgb(224 189 115 / 4%),
-    0 0 0 clamp(7rem, 14vw, 14rem) rgb(224 189 115 / 2%);
+  height: 42%;
+  background: linear-gradient(180deg, transparent, var(--color-pg-hero-field-fade));
   content: "";
-  animation: ambient-ring 12s ease-in-out infinite alternate;
 }
 
-.page::after {
+.promo-guy-hero-shell--loading::before,
+.promo-guy-hero-shell--error::before,
+.promo-guy-hero-shell--warning::before {
   position: absolute;
-  bottom: clamp(1.5rem, 4vw, 3rem);
-  left: clamp(1.25rem, 5vw, 5rem);
-  width: 4rem;
-  height: 1px;
-  background: var(--brass);
-  content: "";
-  opacity: 0.7;
-}
-
-.page-content {
-  position: relative;
+  inset: 0;
   z-index: 1;
-  width: min(64rem, 100%);
+  background:
+    linear-gradient(90deg, rgb(12 10 6 / 90%) 0%, rgb(12 10 6 / 76%) 44%, rgb(12 10 6 / 30%) 100%),
+    linear-gradient(180deg, rgb(0 0 0 / 8%), rgb(0 0 0 / 32%));
+  content: "";
 }
 
-.page-content h1 {
-  margin: 0;
-  font-size: clamp(4rem, 9.8vw, 10rem);
-  font-weight: 900;
-  letter-spacing: -0.07em;
-  line-height: 0.82;
-  opacity: 0;
-  transform: translateY(1.5rem);
-  animation: reveal 750ms 80ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.promo-guy-hero-shell--error::before {
+  background:
+    linear-gradient(90deg, rgb(20 6 4 / 90%) 0%, rgb(20 6 4 / 76%) 44%, rgb(20 6 4 / 34%) 100%),
+    radial-gradient(circle at 82% 22%, rgb(255 87 64 / 20%), transparent 30%);
 }
 
-.page-content h1 span {
-  display: block;
-  color: var(--brass);
+.promo-guy-hero-shell--warning::before {
+  background:
+    linear-gradient(90deg, rgb(18 14 5 / 90%) 0%, rgb(18 14 5 / 76%) 44%, rgb(18 14 5 / 32%) 100%),
+    radial-gradient(circle at 82% 22%, rgb(255 198 41 / 18%), transparent 30%);
 }
 
-.page-content p {
-  max-width: 31rem;
-  margin: 2rem 0 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
-  line-height: 1.65;
-  opacity: 0;
-  transform: translateY(1.25rem);
-  animation: reveal 750ms 230ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.casino-finder__logo-transition {
+  view-transition-name: casino-finder-logo;
 }
 
-.page-content code {
-  color: var(--ivory);
-  font: inherit;
-  font-weight: 700;
+.casino-finder__title-transition {
+  view-transition-name: casino-finder-title;
 }
 
-@keyframes reveal {
-  to {
+::view-transition-group(root),
+::view-transition-group(casino-finder-logo),
+::view-transition-group(casino-finder-title),
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(casino-finder-logo),
+::view-transition-new(casino-finder-logo),
+::view-transition-old(casino-finder-title),
+::view-transition-new(casino-finder-title) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(casino-finder-title),
+::view-transition-new(casino-finder-title) {
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes option-check {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-12deg);
+  }
+
+  58% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1.12) rotate(3deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
   }
 }
 
-@keyframes ambient-ring {
-  from {
-    transform: translateY(-50%) scale(0.96);
+@keyframes question-copy {
+  0% {
+    opacity: 0;
   }
 
-  to {
-    transform: translateY(-50%) scale(1.03);
+  100% {
+    opacity: 1;
   }
 }
 
-@media (max-width: 600px) {
-  .page {
-    align-items: center;
+@keyframes question-answers {
+  0% {
+    opacity: 0;
+    transform: translateX(1.25rem);
   }
 
-  .page::before {
-    right: -14rem;
-    width: 30rem;
-  }
-
-  .page-content h1 {
-    font-size: clamp(3.5rem, 17vw, 5.5rem);
-  }
-
-  .page-content p {
-    max-width: 20rem;
-    margin-top: 1.5rem;
+  100% {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -178,5 +200,7 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

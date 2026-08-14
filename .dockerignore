@@ -1,0 +1,17 @@
+.git
+.DS_Store
+.env
+
+api/.phpunit.cache
+api/config/reference.php
+api/var
+api/vendor
+
+frontend/.nuxt
+frontend/.output
+frontend/.pnpm-store
+frontend/coverage
+frontend/node_modules
+
+mockups
+*.mp4

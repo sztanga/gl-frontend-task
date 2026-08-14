@@ -1,4 +1,8 @@
+import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
+
+const sharedPublicDir = process.env.NUXT_SHARED_PUBLIC_DIR || resolve('../public-shared')
+const promoGuyBlack = '#101010'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-11-01',
@@ -16,7 +20,7 @@ export default defineNuxtConfig({
         },
         {
           name: 'theme-color',
-          content: '#0b0b0a',
+          content: promoGuyBlack,
         },
       ],
       link: [
@@ -26,10 +30,25 @@ export default defineNuxtConfig({
         },
         {
           rel: 'preload',
-          href: '/fonts/lato/lato-900.woff2',
+          href: '/fonts/promoguy/teko-v14-latin-600.woff2',
           as: 'font',
           type: 'font/woff2',
           crossorigin: 'anonymous',
+        },
+        {
+          rel: 'preload',
+          href: '/fonts/promoguy/poppins-v15-latin-regular.woff2',
+          as: 'font',
+          type: 'font/woff2',
+          crossorigin: 'anonymous',
+        },
+        {
+          rel: 'stylesheet',
+          href: '/styles/promo-guy-layout.css',
+        },
+        {
+          rel: 'stylesheet',
+          href: '/styles/bonus-card.css',
         },
       ],
     },
@@ -37,6 +56,15 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     apiBaseUrl: process.env.NUXT_API_BASE_URL || 'http://localhost:8080',
+  },
+
+  nitro: {
+    publicAssets: [
+      {
+        baseURL: '/',
+        dir: sharedPublicDir,
+      },
+    ],
   },
 
   vite: {
