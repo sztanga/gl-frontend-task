@@ -30,20 +30,6 @@ export default defineNuxtConfig({
         },
         {
           rel: 'preload',
-          href: '/fonts/inter/inter-variable.woff2',
-          as: 'font',
-          type: 'font/woff2',
-          crossorigin: 'anonymous',
-        },
-        {
-          rel: 'preload',
-          href: '/fonts/inter/inter-italic-variable.woff2',
-          as: 'font',
-          type: 'font/woff2',
-          crossorigin: 'anonymous',
-        },
-        {
-          rel: 'preload',
           href: '/fonts/promoguy/teko-v14-latin-600.woff2',
           as: 'font',
           type: 'font/woff2',

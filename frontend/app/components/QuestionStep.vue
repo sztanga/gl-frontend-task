@@ -1,6 +1,6 @@
 <template>
   <section
-    class="@container text-pg-panel"
+    class="@container relative text-pg-panel"
     :aria-labelledby="`question-${question.id}`"
   >
     <div ref="stepContent" class="overflow-hidden">
@@ -37,10 +37,17 @@
         />
       </div>
 
-      <p v-if="showValidation" class="mt-5 text-sm font-black text-pg-yellow">
+    </div>
+
+    <RegularFadeTransition>
+      <p
+        v-if="showValidation"
+        class="absolute left-0 top-full mt-3 text-sm font-black text-pg-yellow @max-sm:text-xs"
+        role="alert"
+      >
         Select an answer before moving to the next step.
       </p>
-    </div>
+    </RegularFadeTransition>
   </section>
 </template>
 

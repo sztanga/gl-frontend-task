@@ -5,7 +5,7 @@
   font-family: "Poppins";
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   src: url("/fonts/promoguy/poppins-v15-latin-regular.woff2") format("woff2");
 }
 
@@ -13,7 +13,7 @@
   font-family: "Teko";
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  font-display: block;
   src: url("/fonts/promoguy/teko-v14-latin-600.woff2") format("woff2");
 }
 
@@ -106,17 +106,67 @@ a:focus-visible {
   max-height: calc(100svh - 40px);
 }
 
-.casino-finder__hero {
+.promo-guy-hero-shell {
   background: url("/images/promoguy/hero-stadium-background.webp") center / cover no-repeat;
 }
 
-.casino-finder__hero::after {
+.promo-guy-hero-shell::after {
   position: absolute;
   inset: auto 0 0;
   z-index: -1;
   height: 42%;
   background: linear-gradient(180deg, transparent, var(--color-pg-hero-field-fade));
   content: "";
+}
+
+.promo-guy-hero-shell--loading::before,
+.promo-guy-hero-shell--error::before,
+.promo-guy-hero-shell--warning::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgb(12 10 6 / 90%) 0%, rgb(12 10 6 / 76%) 44%, rgb(12 10 6 / 30%) 100%),
+    linear-gradient(180deg, rgb(0 0 0 / 8%), rgb(0 0 0 / 32%));
+  content: "";
+}
+
+.promo-guy-hero-shell--loading .state-message__mockup span {
+  overflow: hidden;
+  position: relative;
+}
+
+.promo-guy-hero-shell--loading .state-message__mockup span::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 18%), transparent);
+  animation: state-message-shimmer 1.4s ease-in-out infinite;
+  content: "";
+  transform: translateX(-100%);
+}
+
+.promo-guy-hero-shell--error::before {
+  background:
+    linear-gradient(90deg, rgb(20 6 4 / 90%) 0%, rgb(20 6 4 / 76%) 44%, rgb(20 6 4 / 34%) 100%),
+    radial-gradient(circle at 82% 22%, rgb(255 87 64 / 20%), transparent 30%);
+}
+
+.promo-guy-hero-shell--warning::before {
+  background:
+    linear-gradient(90deg, rgb(18 14 5 / 90%) 0%, rgb(18 14 5 / 76%) 44%, rgb(18 14 5 / 32%) 100%),
+    radial-gradient(circle at 82% 22%, rgb(255 198 41 / 18%), transparent 30%);
+}
+
+.state-message__indicator {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 10%);
+}
+
+.state-message__indicator--loading {
+  animation: state-message-pulse 1s ease-in-out infinite;
 }
 
 .casino-finder__logo-transition {
@@ -211,6 +261,25 @@ a:focus-visible {
   100% {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes state-message-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes state-message-shimmer {
+  100% {
+    transform: translateX(100%);
   }
 }
 

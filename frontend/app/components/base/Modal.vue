@@ -16,7 +16,7 @@
         <div
           ref="dialogRef"
           :class="[
-            'base-modal__dialog w-full overflow-y-auto rounded-pg bg-pg-panel shadow-panel outline-none',
+            'base-modal__dialog relative w-full overflow-y-auto rounded-pg bg-pg-panel shadow-panel outline-none',
             panelClass,
           ]"
           role="dialog"
@@ -24,6 +24,17 @@
           :aria-label="ariaLabel"
           tabindex="-1"
         >
+          <BaseButton
+            v-if="showCloseButton"
+            class="absolute right-3 top-3 z-30 aspect-square"
+            variant="ghost"
+            size="icon"
+            :block="false"
+            :aria-label="closeLabel"
+            @click="emit('close')"
+          >
+            <span aria-hidden="true">&times;</span>
+          </BaseButton>
           <slot />
         </div>
       </div>
@@ -48,6 +59,14 @@ const props = defineProps({
   closeOnEscape: {
     type: Boolean,
     default: false,
+  },
+  showCloseButton: {
+    type: Boolean,
+    default: true,
+  },
+  closeLabel: {
+    type: String,
+    default: 'Close modal',
   },
   panelClass: {
     type: [String, Array, Object],
