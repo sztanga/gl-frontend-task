@@ -7,13 +7,11 @@
     :role="role || undefined"
     :aria-live="ariaLive || undefined"
   >
-    <img
+    <PromoGuyLogo
       v-if="showLogo"
-      class="absolute right-6 top-6 z-30 h-auto w-28 md:right-9 md:top-9 md:w-32"
+      class="absolute right-6 top-6 z-30 w-28 md:right-9 md:top-9 md:w-32"
       :class="logoClass"
-      src="/images/promoguy/promoguy-logo.svg"
-      alt="PromoGuy"
-    >
+    />
 
     <slot v-if="hasCustomBody" name="aside" />
 

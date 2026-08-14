@@ -140,3 +140,15 @@ function handleDocumentKeydown(event) {
   }
 }
 </script>
+
+<style scoped>
+.base-modal__backdrop {
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.base-modal__dialog {
+  max-width: min(1120px, calc(100vw - 40px));
+  max-height: calc(100svh - 40px);
+}
+</style>

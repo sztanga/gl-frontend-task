@@ -181,3 +181,34 @@ function runSharedViewTransition(updateView) {
   updateView()
 }
 </script>
+
+<style>
+.casino-finder__results-modal {
+  position: relative;
+  max-width: min(960px, calc(100vw - 40px));
+}
+
+.casino-finder__results-modal-body {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  min-height: 100%;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.casino-finder__results-modal-dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: min(240px, 38vw);
+  height: auto;
+  pointer-events: none;
+}
+
+.casino-finder__results {
+  width: min(100%, 960px);
+  margin-inline: auto;
+}
+</style>

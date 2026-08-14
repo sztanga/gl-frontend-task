@@ -9,12 +9,10 @@
       <div class="relative z-10 grid min-h-96 @4xl:grid-cols-4">
         <aside class="grid gap-5 border-b border-pg-panel/15 bg-pg-ink/30 p-5 text-pg-panel @4xl:border-b-0 @4xl:border-r @4xl:p-8">
           <div>
-            <img
-              class="mx-auto h-auto w-24 @4xl:mx-0"
+            <PromoGuyLogo
+              class="mx-auto w-24 @4xl:mx-0"
               :class="{ 'casino-finder__logo-transition': enableSharedTransitions }"
-              src="/images/promoguy/promoguy-logo.svg"
-              alt="PromoGuy"
-            >
+            />
             <div class="relative mt-5 @4xl:mt-8">
               <span
                 class="absolute left-5 right-5 top-4 h-px bg-pg-panel/20 @4xl:hidden"
@@ -43,7 +41,7 @@
                     >
                       {{ index + 1 }}
                     </span>
-                    <span class="min-w-0 leading-tight">{{ getStepLabel(question, index) }}</span>
+                    <span class="min-w-0 leading-tight">{{ getStepLabel(question) }}</span>
                   </button>
                 </li>
               </ol>
@@ -156,9 +154,11 @@ function getStepMarkerClass(index) {
   return 'bg-pg-step-disabled text-pg-ink/70 @4xl:bg-pg-panel/45'
 }
 
-function getStepLabel(question, index) {
-  const fallbackLabels = ['Experience', 'Priority', 'Game', 'Device']
-
-  return fallbackLabels[index] || question.title.split(' ').slice(0, 2).join(' ')
+function getStepLabel(question) {
+  return question.id
+    .split('-')
+    .filter(Boolean)
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
 }
 </script>

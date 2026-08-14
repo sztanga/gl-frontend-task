@@ -106,3 +106,50 @@ const badgeClass = computed(() => {
 
 const mockupRows = computed(() => (props.tone === 'loading' ? 3 : 2))
 </script>
+
+<style scoped>
+.state-message__indicator {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 10%);
+}
+
+.state-message__indicator--loading {
+  animation: state-message-pulse 1s ease-in-out infinite;
+}
+
+.promo-guy-hero-shell--loading .state-message__mockup span {
+  overflow: hidden;
+  position: relative;
+}
+
+.promo-guy-hero-shell--loading .state-message__mockup span::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 18%), transparent);
+  animation: state-message-shimmer 1.4s ease-in-out infinite;
+  content: "";
+  transform: translateX(-100%);
+}
+
+@keyframes state-message-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes state-message-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+</style>

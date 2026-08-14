@@ -44,10 +44,6 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: '/styles/promo-guy-tokens.css',
-        },
-        {
-          rel: 'stylesheet',
           href: '/styles/promo-guy-layout.css',
         },
         {

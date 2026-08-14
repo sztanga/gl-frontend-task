@@ -1,6 +1,6 @@
 <template>
   <div class="mt-5 flex flex-col justify-between gap-4 @md:flex-row">
-    <RegularFadeTransition direction="left">
+    <BaseFadeTransition direction="left">
       <BaseButton
         v-if="showBack"
         class="@2xl:w-auto"
@@ -9,7 +9,7 @@
       >
         Back
       </BaseButton>
-    </RegularFadeTransition>
+    </BaseFadeTransition>
     <BaseButton
       class="@2xl:ml-auto @2xl:w-auto"
       @click="$emit('next')"

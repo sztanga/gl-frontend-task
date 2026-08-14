@@ -6,12 +6,10 @@
     <div class="grid justify-items-center gap-5 pb-8 text-center">
       <div class="flex min-w-0 max-w-2xl flex-col items-center gap-5">
         <div class="min-w-0 max-w-full">
-          <img
-            class="mx-auto mb-4 h-auto w-28"
+          <PromoGuyLogo
+            class="mx-auto mb-4 w-28"
             :class="{ 'casino-finder__logo-transition': enableSharedTransitions }"
-            src="/images/promoguy/promoguy-logo.svg"
-            alt="PromoGuy"
-          >
+          />
           <p class="mb-2 text-xs font-black uppercase tracking-wide text-pg-yellow-dark">
             Your result
           </p>

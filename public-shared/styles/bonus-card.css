@@ -41,11 +41,6 @@
     }
 }
 
-.bonus-card--fill {
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-    height: 100%;
-}
-
 .bonus-card--featured {
     border-color: var(--pg-color-gold);
     box-shadow: var(--pg-shadow-bonus-featured);

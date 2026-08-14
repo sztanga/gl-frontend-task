@@ -32,15 +32,10 @@
   --color-pg-yellow-hover: var(--pg-color-yellow-hover);
   --color-pg-yellow-dark: var(--pg-color-yellow-dark);
   --color-pg-green: var(--pg-color-green);
-  --color-pg-error-border: var(--pg-color-error-border);
-  --color-pg-warning-border: var(--pg-color-warning-border);
   --color-pg-secondary: var(--pg-color-secondary);
   --color-pg-secondary-hover: var(--pg-color-secondary-hover);
   --color-pg-step-disabled: var(--pg-color-step-disabled);
   --color-pg-hero-field-fade: var(--pg-color-hero-field-fade);
-  --color-pg-hero-mobile-start: var(--pg-color-hero-mobile-start);
-  --color-pg-hero-mobile-mid: var(--pg-color-hero-mobile-mid);
-  --color-pg-hero-mobile-end: var(--pg-color-hero-mobile-end);
 
   --shadow-panel: var(--pg-shadow-panel);
   --shadow-option: var(--pg-shadow-option);
@@ -96,16 +91,6 @@ a:focus-visible {
   background: var(--color-pg-yellow);
 }
 
-.base-modal__backdrop {
-  padding: 20px;
-  backdrop-filter: blur(8px);
-}
-
-.base-modal__dialog {
-  max-width: min(1120px, calc(100vw - 40px));
-  max-height: calc(100svh - 40px);
-}
-
 .promo-guy-hero-shell {
   background: url("/images/promoguy/hero-stadium-background.webp") center / cover no-repeat;
 }
@@ -131,20 +116,6 @@ a:focus-visible {
   content: "";
 }
 
-.promo-guy-hero-shell--loading .state-message__mockup span {
-  overflow: hidden;
-  position: relative;
-}
-
-.promo-guy-hero-shell--loading .state-message__mockup span::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 18%), transparent);
-  animation: state-message-shimmer 1.4s ease-in-out infinite;
-  content: "";
-  transform: translateX(-100%);
-}
-
 .promo-guy-hero-shell--error::before {
   background:
     linear-gradient(90deg, rgb(20 6 4 / 90%) 0%, rgb(20 6 4 / 76%) 44%, rgb(20 6 4 / 34%) 100%),
@@ -157,53 +128,12 @@ a:focus-visible {
     radial-gradient(circle at 82% 22%, rgb(255 198 41 / 18%), transparent 30%);
 }
 
-.state-message__indicator {
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 999px;
-  background: currentColor;
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 10%);
-}
-
-.state-message__indicator--loading {
-  animation: state-message-pulse 1s ease-in-out infinite;
-}
-
 .casino-finder__logo-transition {
   view-transition-name: casino-finder-logo;
 }
 
 .casino-finder__title-transition {
   view-transition-name: casino-finder-title;
-}
-
-.casino-finder__results-modal {
-  position: relative;
-  max-width: min(960px, calc(100vw - 40px));
-}
-
-.casino-finder__results-modal-body {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  justify-items: center;
-  min-height: 100%;
-  padding: clamp(20px, 3vw, 32px);
-}
-
-.casino-finder__results-modal-dots {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: -1;
-  width: min(240px, 38vw);
-  height: auto;
-  pointer-events: none;
-}
-
-.casino-finder__results {
-  width: min(100%, 960px);
-  margin-inline: auto;
 }
 
 ::view-transition-group(root),
@@ -261,25 +191,6 @@ a:focus-visible {
   100% {
     opacity: 1;
     transform: translateX(0);
-  }
-}
-
-@keyframes state-message-pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.82);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes state-message-shimmer {
-  100% {
-    transform: translateX(100%);
   }
 }
 

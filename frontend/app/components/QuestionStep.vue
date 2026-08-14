@@ -39,7 +39,7 @@
 
     </div>
 
-    <RegularFadeTransition>
+    <BaseFadeTransition>
       <p
         v-if="showValidation"
         class="absolute left-0 top-full mt-3 text-sm font-black text-pg-yellow @max-sm:text-xs"
@@ -47,7 +47,7 @@
       >
         Select an answer before moving to the next step.
       </p>
-    </RegularFadeTransition>
+    </BaseFadeTransition>
   </section>
 </template>
 

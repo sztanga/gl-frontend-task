@@ -18,16 +18,11 @@
     --pg-color-bonus-cta: #0fc47f;
     --pg-color-bonus-cta-hover: #12b574;
 
-    --pg-color-error-border: #f0c9c4;
-    --pg-color-warning-border: #f1d894;
     --pg-color-secondary: #e7edf1;
     --pg-color-secondary-hover: #dbe4eb;
     --pg-color-step-disabled: #8f8d87;
 
     --pg-color-hero-field-fade: rgb(21 22 12 / 70%);
-    --pg-color-hero-mobile-start: rgb(18 16 9 / 94%);
-    --pg-color-hero-mobile-mid: rgb(18 16 9 / 82%);
-    --pg-color-hero-mobile-end: rgb(18 16 9 / 52%);
 
     --pg-shadow-panel: 0 16px 44px rgb(23 31 44 / 10%);
     --pg-shadow-option: 0 8px 22px rgb(28 34 45 / 6%);
@@ -41,6 +36,4 @@
     --pg-radius-md: 8px;
     --pg-grid-width: 1200px;
 
-    --promo-guy-black: var(--pg-color-ink);
-    --promo-guy-grid-width: var(--pg-grid-width);
 }

@@ -1,7 +1,7 @@
 <template>
   <main class="min-h-svh bg-pg-page p-4 md:p-8 xl:p-14">
     <div class="mx-auto w-full max-w-promo-guy-grid">
-      <RegularFadeTransition mode="out-in">
+      <BaseFadeTransition mode="out-in">
         <StateMessage
           v-if="pending"
           key="loading"
@@ -39,7 +39,7 @@
           :questions="assessment.questions"
           :casinos="assessment.casinos"
         />
-      </RegularFadeTransition>
+      </BaseFadeTransition>
     </div>
   </main>
 </template>
